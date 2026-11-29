@@ -208,6 +208,71 @@ export async function handleApiGet<T>(
 }
 
 /**
+ * Serve a surface that has no backend endpoint at all.
+ *
+ * Two acquisition screens - live EV and multiple potential - were built against
+ * backend routes that do not exist (`/live-ev`, `/multiple-potential` are not
+ * mounted anywhere in the API). Proxying to them could only ever produce a 404,
+ * which `handleApiGet` collapses into a 502, so a signed-in owner got
+ * "Upstream data temporarily unavailable" on a page whose numbers were never
+ * going to arrive.
+ *
+ * This handler says what is true instead of implying a backend is down. The
+ * payload is the bundled fixture, the response is labelled `demo`, and it
+ * carries a `notice` naming the missing capability - so no caller can mistake
+ * it for measured data, and the screen can say why.
+ *
+ * It is not a fallback: nothing here is reached after a failed fetch. It is the
+ * declared source of truth for a capability the backend does not provide yet.
+ */
+export async function handleApiDemo<T extends object>(
+  req: NextRequest,
+  params: { companyId: string },
+  demoData: T,
+  notice: string
+): Promise<NextResponse<T & { notice: string } | { error: string }>> {
+  const { companyId } = params;
+  const headers = new Headers();
+  applySecurityHeaders(headers);
+
+  const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+  const rl = checkRateLimit(`${ip}:demo:${companyId}`, {
+    limit: 60,
+    windowSeconds: 15,
+    prefix: "proxy",
+  });
+  if (!rl.allowed) {
+    headers.set("Retry-After", String(Math.ceil((rl.resetAt - Date.now()) / 1000)));
+    return NextResponse.json({ error: "Too many requests" }, { status: 429, headers });
+  }
+
+  const userToken = extractUserSessionToken(req);
+
+  // Authentication is still enforced: a demo fixture still names a company, and
+  // handing one company's screen to a visitor who is signed in as another is a
+  // disclosure problem even when the numbers are invented.
+  if (!userToken) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401, headers });
+  }
+
+  if (isTokenVerifierConfigured()) {
+    const tokenValidation = verifyApiToken(userToken);
+    if (!tokenValidation.valid) {
+      return NextResponse.json({ error: "Invalid or expired session" }, { status: 401, headers });
+    }
+    if (
+      tokenValidation.companyId &&
+      !isCompanyAccessAuthorized(tokenValidation.companyId, companyId)
+    ) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers });
+    }
+  }
+
+  headers.set(DATA_SOURCE_HEADER, "demo");
+  return NextResponse.json({ ...demoData, notice }, { headers });
+}
+
+/**
  * Handle a proxied POST/PUT/DELETE request with body.
  * Includes the same security checks as handleApiGet.
  */
