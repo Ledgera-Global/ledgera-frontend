@@ -21,6 +21,21 @@ import {
 const BACKEND_FETCH_TIMEOUT_MS = 4000;
 
 /**
+ * Budget for a read the backend does real work for.
+ *
+ * The 4s default exists to stop a page hanging on a dead backend. It is not a
+ * latency budget for the API itself: `GET /agents/:companyId/signals`
+ * re-measures due outcomes and runs every agent, which takes about 6.5s on
+ * production data. Applying the default there aborted a healthy request and
+ * reported it as an upstream failure, so the screen was broken by the proxy
+ * rather than by the backend.
+ *
+ * Endpoints that aggregate on request opt in to this explicitly, by name, so a
+ * new route cannot inherit a long timeout by accident.
+ */
+export const HEAVY_READ_TIMEOUT_MS = 20000;
+
+/**
  * Header used to make the provenance of every proxied response explicit.
  * "live" = data came from the backend; "demo" = bundled fixture data.
  * This exists so a silent fallback can never again be mistaken for real data.
@@ -79,7 +94,11 @@ export class BackendFetchError extends Error {
  * `tokenVersion`) and derives the tenant from it. The frontend never mints a
  * replacement identity for the user.
  */
-export async function fetchFromBackend<T>(path: string, bearerToken: string): Promise<T> {
+export async function fetchFromBackend<T>(
+  path: string,
+  bearerToken: string,
+  timeoutMs: number = BACKEND_FETCH_TIMEOUT_MS
+): Promise<T> {
   const res = await fetch(`${resolveBackendUrl()}${path}`, {
     method: "GET",
     headers: {
@@ -87,7 +106,7 @@ export async function fetchFromBackend<T>(path: string, bearerToken: string): Pr
       "Content-Type": "application/json",
     },
     cache: "no-store",
-    signal: AbortSignal.timeout(BACKEND_FETCH_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   if (!res.ok) {
@@ -115,7 +134,11 @@ export async function handleApiGet<T>(
   params: { companyId: string },
   backendPath: string,
   demoData: T,
-  options?: { treatNotFoundAsAbsent?: boolean }
+  options?: {
+    treatNotFoundAsAbsent?: boolean;
+    /** Override the default 4s budget for a read the backend works hard for. */
+    timeoutMs?: number;
+  }
 ): Promise<NextResponse<T | { error: string } | { found: false; detail: string }>> {
   const { companyId } = params;
   const headers = new Headers();
@@ -182,7 +205,7 @@ export async function handleApiGet<T>(
 
   // ── Authenticated: fetch real data, or fail loudly ──────────────────
   try {
-    const data = await fetchFromBackend<T>(backendPath, userToken as string);
+    const data = await fetchFromBackend<T>(backendPath, userToken as string, options?.timeoutMs);
     headers.set(DATA_SOURCE_HEADER, "live");
     return NextResponse.json(data, { headers });
   } catch (err) {
@@ -280,7 +303,15 @@ export async function handleApiMutation<T>(
   req: NextRequest,
   params: { companyId: string },
   backendPath: string,
-  method: "POST" | "PUT" | "PATCH" | "DELETE" = "POST"
+  method: "POST" | "PUT" | "PATCH" | "DELETE" = "POST",
+  options?: {
+    /** Override the default 4s budget when the backend does real work. */
+    timeoutMs?: number;
+    /** Status to answer with when the upstream call fails. Defaults to 500. */
+    failureStatus?: number;
+    /** Text to answer with when the upstream call fails. */
+    failureMessage?: string;
+  }
 ): Promise<NextResponse<T | { error: string }>> {
   const { companyId } = params;
   const headers = new Headers();
@@ -346,7 +377,7 @@ export async function handleApiMutation<T>(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(BACKEND_FETCH_TIMEOUT_MS),
+      signal: AbortSignal.timeout(options?.timeoutMs ?? BACKEND_FETCH_TIMEOUT_MS),
     });
 
     if (!res.ok) {
@@ -359,7 +390,10 @@ export async function handleApiMutation<T>(
     return NextResponse.json(data, { status: res.status, headers });
   } catch (err) {
     console.error(`[backendProxy] ${method} ${backendPath} failed:`, err);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500, headers });
+    return NextResponse.json(
+      { error: options?.failureMessage ?? "Internal server error" },
+      { status: options?.failureStatus ?? 500, headers }
+    );
   }
 }
 /**

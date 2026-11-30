@@ -1,67 +1,36 @@
-import { NextRequest, NextResponse } from "next/server";
-import { handleApiMutation } from "@/lib/backendProxy";
+import { NextRequest } from "next/server";
+import { HEAVY_READ_TIMEOUT_MS, handleApiMutation } from "@/lib/backendProxy";
 
-const demoData = {
-  companyId: "companyA",
-  question: "",
-  answer:
-    "Based on your demo data: real cash flow is positive and stress is MODERATE (42/100). " +
-    "You have room to evaluate a new technician, but I'd first confirm utilization is above 75% " +
-    "and that payroll coverage stays above 1.5x after the hire.",
-  grounded: false,
-  generatedAt: new Date().toISOString(),
-};
-
+/**
+ * The AI business advisor.
+ *
+ * The backend answers this at POST /advisor/:companyId. It reads the company's
+ * own figures, so it takes 1.5-2s and occasionally longer when the underlying
+ * metrics are cold.
+ *
+ * This route used to do something worse than fail. When the proxied call did not
+ * return cleanly - most often because the shared 4s budget aborted a request
+ * that was still working - it answered 200 with a canned paragraph beginning
+ * "Based on your demo data". A signed-in owner asking whether to hire another
+ * technician received invented advice presented as the answer, with nothing in
+ * the response saying it was a fixture. There is no situation in which that is
+ * the better outcome: advice about headcount is exactly the kind of answer that
+ * should fail loudly rather than be fabricated.
+ *
+ * So the demo answer is gone from this path entirely. The request is proxied
+ * with a budget that matches the work, and a failure is reported as a 502 with
+ * a message saying the advisor is unavailable. The only fixture left in this
+ * codebase is served by `handleApiDemo`, which labels itself as such, and the
+ * advisor is not one of those surfaces - the backend really does provide it.
+ */
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ companyId: string }> }
 ) {
   const p = await params;
-
-  let body: { question?: string } = {};
-  try {
-    body = await req.json();
-  } catch {
-    /* empty body */
-  }
-
-  if (!body.question?.trim()) {
-    return NextResponse.json(
-      { error: "question is required" },
-      { status: 400 }
-    );
-  }
-
-  // We need a custom handler since handleApiMutation doesn't pass a body to demo data.
-  // Use the standard mutation path; the demoData is replaced at runtime by the backend
-  // when JWT_SECRET is configured. When not configured, return the demo answer
-  // rewritten with the actual question.
-  const withQuestion = {
-    ...demoData,
-    companyId: p.companyId,
-    question: body.question.trim(),
-  };
-
-  const fallback = () => NextResponse.json(withQuestion);
-
-  // If JWT_SECRET is not set, we can't reach a real backend - return demo data directly.
-  if (!process.env.JWT_SECRET) {
-    return fallback();
-  }
-
-  // Proxy the request to the real backend. If the backend is unreachable
-  // (502/timeout surfaces as 500 from handleApiMutation), fall back to the
-  // demo answer so the AI Business Advisor never dead-ends for the owner.
-  const result = await handleApiMutation(
-    req,
-    p,
-    `/advisor/${p.companyId}`,
-    "POST"
-  );
-
-  if (result.status === 500) {
-    return fallback();
-  }
-
-  return result;
+  return handleApiMutation(req, p, `/advisor/${p.companyId}`, "POST", {
+    timeoutMs: HEAVY_READ_TIMEOUT_MS,
+    failureStatus: 502,
+    failureMessage: "The advisor is unavailable right now. Please try again shortly.",
+  });
 }
