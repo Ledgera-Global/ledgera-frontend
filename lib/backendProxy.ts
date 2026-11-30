@@ -138,8 +138,29 @@ export async function handleApiGet<T>(
     treatNotFoundAsAbsent?: boolean;
     /** Override the default 4s budget for a read the backend works hard for. */
     timeoutMs?: number;
+    /**
+     * Refuse unauthenticated callers instead of serving `demoData`.
+     *
+     * Set this where the fixture is not a preview of a product but an
+     * invention: an executive report is prose about this company's finances.
+     * Serving a made-up one to a visitor, however clearly labelled, is a claim
+     * about numbers nobody measured.
+     */
+    requiresAuth?: boolean;
+    /**
+     * Forward the backend's own 503 instead of reporting a 502.
+     *
+     * A 502 says "the service behind me did not answer". That is wrong when
+     * the backend answered immediately and said, in its own words, that a
+     * dependency it needs is not configured. The distinction matters to the
+     * person reading it: "try again later" and "this was never switched on"
+     * call for different actions, and only one of them is true.
+     */
+    passThroughUnavailable?: boolean;
   }
-): Promise<NextResponse<T | { error: string } | { found: false; detail: string }>> {
+): Promise<
+  NextResponse<T | { error: string; detail?: string } | { found: false; detail: string }>
+> {
   const { companyId } = params;
   const headers = new Headers();
   applySecurityHeaders(headers);
@@ -198,7 +219,11 @@ export async function handleApiGet<T>(
       }
     }
   } else {
-    // Unauthenticated preview: serve fixtures, clearly labelled as such.
+    // Unauthenticated preview: serve fixtures, clearly labelled as such -
+    // unless the fixture would be an invented claim about someone's finances.
+    if (options?.requiresAuth === true) {
+      return NextResponse.json({ error: "Authentication required" }, { status: 401, headers });
+    }
     headers.set(DATA_SOURCE_HEADER, "demo");
     return NextResponse.json(demoData, { headers });
   }
@@ -222,6 +247,28 @@ export async function handleApiGet<T>(
       headers.set(DATA_SOURCE_HEADER, "live");
       return NextResponse.json({ found: false, detail: err.body }, { headers });
     }
+
+    // A backend that answered with 503 answered. Reporting that as 502 would
+    // blame the network for a decision the service made and can explain.
+    if (
+      options?.passThroughUnavailable === true &&
+      err instanceof BackendFetchError &&
+      err.status === 503
+    ) {
+      headers.set(DATA_SOURCE_HEADER, "live");
+      let detail: string | undefined;
+      try {
+        const parsed = JSON.parse(err.body) as { error?: string; detail?: string };
+        detail = parsed.detail;
+      } catch {
+        // The body was not the JSON shape we expected; the status still stands.
+      }
+      return NextResponse.json(
+        { error: "This report is not available yet.", detail },
+        { status: 503, headers }
+      );
+    }
+
     console.error(`[backendProxy] ${backendPath} failed:`, (err as Error).message);
     return NextResponse.json(
       { error: "Upstream data temporarily unavailable" },

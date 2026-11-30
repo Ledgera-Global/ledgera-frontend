@@ -1,34 +1,39 @@
 import { NextRequest } from "next/server";
 import { handleApiGet } from "@/lib/backendProxy";
 
-const demoData = {
-  companyId: "companyA",
-  report: `## Executive Summary
+/**
+ * The executive report is generated on the backend from this company's own
+ * figures, so there is nothing here a fixture could honestly stand in for.
+ *
+ * There used to be one: a five-section narrative quoting $420K revenue, 22%
+ * gross margin and a 16% EBITDA margin for "companyA". It was served to
+ * unauthenticated callers as a product preview. Every one of those numbers was
+ * invented, and a reader had no way to tell - the response carried no
+ * provenance header on that path and the text read exactly like a real report.
+ * That is the failure mode this codebase is built to prevent, so the fixture is
+ * gone and the route requires a session.
+ */
+const NO_FIXTURE = {};
 
-### Financial Position
-Revenue is trending positively at $420K for the trailing period with a gross margin of 22%. 
-EBITDA stands at $185K yielding a 16% margin.
-
-### Key Areas of Concern
-1. **Labor Efficiency**: Technician utilization at 74% is below the 85% target. 
-   This represents approximately $38K in potential unrealized margin.
-2. **AR Aging**: 22% of outstanding receivables sit beyond 60 days.
-   At-risk amount totals $19K.
-3. **Pricing Inconsistency**: 12% of jobs show margin compression below 25%.
-
-### Recommended Actions
-- Implement dynamic pricing for emergency service calls
-- Automate collection workflows for 60+ day invoices
-- Review dispatch routing to reduce technician travel time
-
-### Recovery Potential
-With targeted interventions, estimated EBITDA lift of 30.8% ($57K) is achievable within 90 days.`,
-};
-
+/**
+ * No demo payload is passed to `handleApiGet` any more, so `requiresAuth`
+ * refuses anonymous callers at the proxy instead of anything reaching them.
+ */
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ companyId: string }> }
 ) {
-  const p = await params;
-  return handleApiGet(req, p, `/ai/executive-report/${p.companyId}`, demoData);
+  const { companyId } = await params;
+
+  return handleApiGet(req, { companyId }, `/ai/executive-report/${companyId}`, NO_FIXTURE, {
+    // Generation is bounded at 12s on the backend. The proxy's 4s default would
+    // abort a call that is working exactly as designed and then report the
+    // backend as broken, which is how this endpoint looked for weeks.
+    timeoutMs: 15000,
+    requiresAuth: true,
+    // The backend answers 503 with a reason when the model provider is not
+    // configured. Forward that, so the screen can say "not switched on yet"
+    // rather than "the service is down".
+    passThroughUnavailable: true,
+  });
 }
