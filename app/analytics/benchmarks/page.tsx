@@ -1,8 +1,10 @@
 "use client";
 import AppHeader from "@/components/layouts/AppHeader";
-import { useEffect, useState } from "react";
+import BenchmarkConsentPanel from "@/components/analytics/BenchmarkConsentPanel";
+import { useCallback, useEffect, useState } from "react";
 import { fetchJson } from "@/lib/api/client";
 import type { BenchmarkMetric, BenchmarkReport } from "@/lib/types/acquisition";
+import type { ParticipationConsent } from "@/lib/types/benchmarkConsent";
 
 import {
   assessmentClass,
@@ -75,15 +77,25 @@ function MetricRow({ metric }: { metric: BenchmarkMetric }) {
 
 export default function BenchmarksPage() {
   const [data, setData] = useState<BenchmarkReport | null>(null);
+  const [consent, setConsent] = useState<ParticipationConsent | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const loadConsent = useCallback(async () => {
+    const result = await fetchJson<ParticipationConsent | null>(
+      `/api/benchmarks/${COMPANY_ID}/consent`,
+      null
+    );
+    setConsent(result);
+  }, []);
 
   useEffect(() => {
     (async () => {
       const result = await fetchJson(`/api/benchmarks/${COMPANY_ID}`, null);
       setData(result);
       setLoading(false);
+      await loadConsent();
     })();
-  }, []);
+  }, [loadConsent]);
 
   const counts = data ? countMetrics(data) : null;
 
@@ -100,6 +112,8 @@ export default function BenchmarksPage() {
             only from cohorts large enough to protect every participant.
           </p>
         </div>
+
+        {consent ? <div className="mb-8"><BenchmarkConsentPanel consent={consent} companyId={COMPANY_ID} onChanged={loadConsent} /></div> : null}
 
         {loading ? (
           <div className="h-64 rounded-2xl border border-white/5 bg-white/[0.02] animate-pulse" />
