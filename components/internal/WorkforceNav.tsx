@@ -58,6 +58,7 @@ export const WORKFORCE_NAV: NavGroup[] = [
             { label: "Directory", href: `${ROOT}/directory` },
             { label: "Team", href: `${ROOT}/team` },
             { label: "Decision queue", href: `${ROOT}/queue` },
+            { label: "Financial operations", href: "/internal/finance-ops" },
         ],
     },
     {
@@ -133,12 +134,12 @@ export function DesktopRail() {
 
 export function MobileNavToggle() {
     const pathname = usePathname();
-    const [open, setOpen] = useState(false);
-
-    // Close the drawer whenever the route changes, so a tap always lands.
-    useEffect(() => {
-        setOpen(false);
-    }, [pathname]);
+    // The drawer is tagged with the route it was opened on. Navigating therefore
+    // closes it by construction, without an effect writing state on every route
+    // change, and a tap always lands on the new page underneath.
+    const [openFor, setOpenFor] = useState<string | null>(null);
+    const open = openFor !== null && openFor === pathname;
+    const setOpen = (next: boolean) => setOpenFor(next ? pathname : null);
 
     useEffect(() => {
         if (!open) return;
