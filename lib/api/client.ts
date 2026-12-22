@@ -33,6 +33,19 @@ export class ApiTimeoutError extends Error {
   }
 }
 
+/**
+ * The outcome of a read whose provenance matters.
+ *
+ * `fetchJson` deliberately collapses every failure into a caller-supplied
+ * fallback. That is convenient for a decorative panel and wrong for a
+ * financial one: a signed-in customer cannot tell a failed read from a demo
+ * fixture. This variant keeps the HTTP status and the proxy's data-source
+ * label so the caller can render an honest state instead.
+ */
+export type JsonReadResult<T> =
+  | { ok: true; data: T; source: "live" | "demo" | "unknown" }
+  | { ok: false; status: number | null; source: "unavailable" };
+
 // ─── Core Fetch ─────────────────────────────────────────────────────────
 
 interface FetchOptions extends RequestInit {
@@ -62,6 +75,43 @@ async function fetchWithTimeout(url: string, options: FetchOptions = {}): Promis
 }
 
 // ─── Public API ─────────────────────────────────────────────────────────
+
+/**
+ * Fetch JSON without converting failures into a fallback value.
+ *
+ * For screens where "we could not read your books" and "here is a demo score"
+ * must not look the same. The proxy sets X-Ledgera-Data-Source on successful
+ * responses; that header is returned as `source` so the UI can say what the
+ * figures actually are.
+ */
+export async function fetchJsonResult<T>(
+  url: string,
+  options: FetchOptions = {}
+): Promise<JsonReadResult<T>> {
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(url, options);
+  } catch (error) {
+    sentryCapture?.(error instanceof Error ? error : new Error(String(error)));
+    return { ok: false, status: null, source: "unavailable" };
+  }
+
+  if (!response.ok) {
+    const error = new ApiError(response.status, url);
+    sentryCapture?.(error);
+    return { ok: false, status: response.status, source: "unavailable" };
+  }
+
+  try {
+    const data = (await response.json()) as T;
+    const header = response.headers.get("X-Ledgera-Data-Source");
+    const source = header === "live" || header === "demo" ? header : "unknown";
+    return { ok: true, data, source };
+  } catch (error) {
+    sentryCapture?.(error instanceof Error ? error : new Error(String(error)));
+    return { ok: false, status: response.status, source: "unavailable" };
+  }
+}
 
 /**
  * Fetch JSON with timeout, error handling, and optional fallback.
