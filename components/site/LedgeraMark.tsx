@@ -1,10 +1,21 @@
 import type { SVGProps } from "react";
 
-// The Ledgera Global mark: an "L" built from two bars whose corner is mitred
-// along a diagonal, leaving a hairline seam between the upright and the foot.
-// Rebuilt as vector so it stays sharp at any size and inherits the ink colour.
-const UPRIGHT_PATH = "M0 0 H16 V30.5 L0 46.5 Z";
-const FOOT_PATH = "M16 32 H48 V48 H0.5 L16 32.5 Z";
+/**
+ * The Ledgera Global mark.
+ *
+ * An "L" built from two bars whose corner is mitred along a 45 degree diagonal,
+ * leaving a deliberate channel between the upright and the foot. The mark is
+ * drawn once as vector so it stays sharp at any size, and it inherits the ink
+ * colour through `currentColor` rather than carrying a fill of its own.
+ *
+ * The channel width is a fixed part of the design, not a hairline: at the
+ * 22-28px the mark is actually rendered at, anything thinner than about four
+ * design units disappears into antialiasing and the cut cannot be seen at all.
+ * The geometry below keeps the seam just over four units wide and makes the
+ * mark close to square, so it no longer reads as a low, wide bar.
+ */
+const UPRIGHT_PATH = "M8 6 H22 V25 L8 39 Z";
+const FOOT_PATH = "M22 31 H44 V45 H8 L22 31 Z";
 
 type LedgeraMarkProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
   /** Rendered pixel size of the square mark. */

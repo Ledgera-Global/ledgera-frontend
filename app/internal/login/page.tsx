@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { LedgeraMark } from "@/components/site/LedgeraMark";
 import { useAuth } from "@/lib/auth-context";
 import { isLedgeraEmployee } from "@/lib/internal/roles";
 
@@ -74,10 +75,8 @@ export default function InternalLoginPage() {
       <header className="border-b border-white/5 bg-surface-950/90">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-surface-950">
-              L
-            </span>
-            <span className="text-lg font-semibold text-white">Ledgera Global</span>
+            <LedgeraMark size={28} className="shrink-0 text-led-ivory" />
+            <span className="text-lg font-semibold text-led-ivory">Ledgera Global</span>
           </Link>
           <span className="text-xs uppercase tracking-widest text-surface-500">
             Internal

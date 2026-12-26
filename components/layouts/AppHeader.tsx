@@ -80,8 +80,8 @@ export function Chevron({ open }: { open: boolean }) {
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2">
-      <LedgeraMark size={28} className="shrink-0 text-brand-400" />
-      <span className="text-lg font-semibold text-white">Ledgera Global</span>
+      <LedgeraMark size={28} className="shrink-0 text-led-ivory" />
+      <span className="text-lg font-semibold text-led-ivory">Ledgera Global</span>
     </Link>
   );
 }
