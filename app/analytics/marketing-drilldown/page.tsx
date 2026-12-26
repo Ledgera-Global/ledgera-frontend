@@ -159,7 +159,7 @@ export default function MarketingDrilldownPage() {
                 <h2 className="text-lg font-semibold text-white">Branch → Channel → Campaign</h2>
                 <p className="text-sm text-surface-500 mt-1">
                   Attributed outcomes by branch. Spend is shown at the channel/campaign
-                  level; it is never attributed to a branch that didn't run a job.
+                  level; it is never attributed to a branch that ran no job.
                 </p>
               </div>
               <div className="divide-y divide-white/5">

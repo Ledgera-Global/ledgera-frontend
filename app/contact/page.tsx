@@ -189,7 +189,7 @@ export default function ContactPage() {
           <div className="space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-400">Contact</p>
             <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Let's discuss what your numbers are hiding.
+              Let us discuss what your numbers are hiding.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-surface-300 sm:text-xl">
               Looking to improve profitability, operational visibility, or prepare your

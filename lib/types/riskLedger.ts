@@ -94,4 +94,16 @@ export interface CorporateRiskLedger {
   coverageGaps: string[];
   signals: RiskSignal[];
   riskScore: number;
+  /**
+   * Where the figures came from. "demo" means no insurance provider is
+   * connected and the portfolio is illustrative; "mixed" means some providers
+   * answered and some did not; "live" means every source answered.
+   */
+  dataSource?: "live" | "demo" | "mixed";
+  /**
+   * Whether exposures are measured against the company's own operating figures
+   * or the representative demo profile. "demo" means the exposure column is
+   * illustrative, not the company's position.
+   */
+  profileBasis?: "live" | "demo";
 }

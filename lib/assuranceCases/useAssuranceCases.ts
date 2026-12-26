@@ -64,6 +64,13 @@ const EMPTY_INTERVENTIONS: InterventionListResponse = {
   interventions: [],
 };
 
+/** One attribution read, carrying the intervention it was fetched for. */
+type AttributionRead = {
+  interventionId: string;
+  source: DataSource;
+  data: InterventionAttribution | null;
+};
+
 export function useAssuranceCases(): AssuranceCasesState {
   const [list, setList] = useState<AssuranceCaseListResponse>(ASSURANCE_CASES_DEMO);
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -71,12 +78,11 @@ export function useAssuranceCases(): AssuranceCasesState {
   );
   const [interventions, setInterventions] =
     useState<InterventionListResponse>(EMPTY_INTERVENTIONS);
-  const [linkedAttribution, setLinkedAttribution] =
-    useState<InterventionAttribution | null>(null);
-  const [linkedAttributionLoading, setLinkedAttributionLoading] = useState(false);
+  const [attributionRead, setAttributionRead] = useState<AttributionRead | null>(
+    null
+  );
   const [listSource, setListSource] = useState<DataSource>("demo");
   const [interventionSource, setInterventionSource] = useState<DataSource>("demo");
-  const [attributionSource, setAttributionSource] = useState<DataSource>("live");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -124,24 +130,37 @@ export function useAssuranceCases(): AssuranceCasesState {
 
   const linkedInterventionId = selected?.linkedInterventionId ?? null;
 
+  // Every read is stamped with the intervention it belongs to, so a response
+  // that lands after the operator picked another case can never appear under
+  // the new case's heading. Selecting a case with no linked intervention writes
+  // no state at all: the stamp cannot match, so the derived values are empty.
+  const currentAttribution =
+    attributionRead !== null &&
+      linkedInterventionId !== null &&
+      attributionRead.interventionId === linkedInterventionId
+      ? attributionRead
+      : null;
+
+  // Null means "not measured", which the panel states plainly. Never a
+  // different intervention's bridge.
+  const linkedAttribution = currentAttribution?.data ?? null;
+  const attributionSource: DataSource = currentAttribution?.source ?? "live";
+  const linkedAttributionLoading =
+    linkedInterventionId !== null && currentAttribution === null;
+
   useEffect(() => {
-    if (linkedInterventionId === null) {
-      setLinkedAttribution(null);
-      setAttributionSource("live");
-      return;
-    }
+    if (linkedInterventionId === null) return;
     let cancelled = false;
-    setLinkedAttributionLoading(true);
     (async () => {
       const read = await readSourced<InterventionAttribution>(
         `/api/interventions/${COMPANY_ID}/${linkedInterventionId}/attribution`
       );
       if (cancelled) return;
-      setAttributionSource(read.source);
-      // Null means "not measured", which the panel states plainly. Never a
-      // different intervention's bridge.
-      setLinkedAttribution(read.data);
-      setLinkedAttributionLoading(false);
+      setAttributionRead({
+        interventionId: linkedInterventionId,
+        source: read.source,
+        data: read.data,
+      });
     })();
     return () => {
       cancelled = true;
@@ -173,8 +192,8 @@ export function useAssuranceCases(): AssuranceCasesState {
             | null;
           setSaveError(
             payload?.detail ??
-              payload?.error ??
-              `The case was not saved (HTTP ${response.status}).`
+            payload?.error ??
+            `The case was not saved (HTTP ${response.status}).`
           );
           return false;
         }
@@ -215,8 +234,8 @@ export function useAssuranceCases(): AssuranceCasesState {
           | null;
         setSyncNote(
           payload?.detail ??
-            payload?.error ??
-            `The check did not run (HTTP ${response.status}). Nothing changed.`
+          payload?.error ??
+          `The check did not run (HTTP ${response.status}). Nothing changed.`
         );
         return;
       }

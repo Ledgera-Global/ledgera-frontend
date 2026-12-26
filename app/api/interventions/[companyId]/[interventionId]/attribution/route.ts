@@ -41,6 +41,10 @@ export async function GET(
     // Only reached without a session when a fixture exists, and an authenticated
     // call replaces it with the backend's answer or fails loudly, so the
     // placeholder is never served.
-    demo ?? ({} as InterventionAttribution)
+    demo ?? ({} as InterventionAttribution),
+    // An unknown intervention is a 404 from the backend, not a proxy outage.
+    // Pass that answer through so the caller can distinguish a removed record
+    // from a backend failure; other upstream failures remain 502.
+    { passThroughNotFound: true }
   );
 }

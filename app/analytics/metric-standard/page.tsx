@@ -144,7 +144,7 @@ export default function MetricStandardPage() {
                 <span className="mt-1.5 inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
                 <span>
                   A <span className="text-white">refusal</span> is a recorded
-                  decision, not a gap in the data. Where a metric's rule
+                  decision, not a gap in the data. Where the rule for a metric
                   forbids publishing a figure, the refusal is sealed with its
                   reason so the absence can be explained rather than excused.
                 </span>

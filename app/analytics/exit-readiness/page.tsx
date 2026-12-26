@@ -58,7 +58,7 @@ export default function ExitReadinessPage() {
               </h1>
               <p className="max-w-2xl text-base text-surface-300">
                 How a buyer would read this business in diligence, and what each
-                specific gap is costing at today's earnings.
+                specific gap is costing at current earnings.
               </p>
             </div>
             <div className="text-right text-sm text-surface-400">

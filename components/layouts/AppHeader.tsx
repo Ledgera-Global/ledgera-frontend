@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { INSTITUTIONAL_LINKS } from "./InstitutionalNav";
+import { LedgeraMark } from "@/components/site/LedgeraMark";
 
 // ─── App Header / Navigation ─────────────────────────────────────────
 // One shared header for every authenticated/admin page.
@@ -79,9 +80,7 @@ export function Chevron({ open }: { open: boolean }) {
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2">
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-surface-950">
-        L
-      </span>
+      <LedgeraMark size={28} className="shrink-0 text-brand-400" />
       <span className="text-lg font-semibold text-white">Ledgera Global</span>
     </Link>
   );

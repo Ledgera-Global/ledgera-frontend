@@ -1,31 +1,53 @@
 @import "tailwindcss";
 
-/* Custom theme tokens — Institutional palette */
+/* Custom theme tokens — Ledgera Institutional Design System (LIDS v1.0) */
 @theme {
-  /* Brand accent: warm brass/gold — signals wealth, trust, tradition */
-  --color-brand-50: #faf6eb;
-  --color-brand-100: #f3ead0;
-  --color-brand-200: #e7d39c;
-  --color-brand-300: #dbbc68;
-  --color-brand-400: #c4956a;
-  --color-brand-500: #a87d56;
-  --color-brand-600: #8a6544;
-  --color-brand-700: #6b4e34;
-  --color-brand-800: #4d3825;
-  --color-brand-900: #2e2116;
+  /* Typefaces — provided by next/font in app/layout.tsx */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Surface: deep navy — institutional, serious */
-  --color-surface-50: #f1f5f9;
-  --color-surface-100: #e2e8f0;
-  --color-surface-200: #cbd5e1;
-  --color-surface-300: #94a3b8;
-  --color-surface-400: #64748b;
-  --color-surface-500: #475569;
-  --color-surface-600: #334155;
-  --color-surface-700: #1e293b;
-  --color-surface-800: #172032;
-  --color-surface-900: #0d111c;
-  --color-surface-950: #060910;
+  /* Institutional identity */
+  --color-led-forest: #103d32;
+  --color-led-deep: #081c17;
+  --color-led-capital: #237a57;
+  --color-led-ivory: #f7f8f5;
+  --color-led-graphite: #17231f;
+  --color-led-slate: #586963;
+  --color-led-line: #dce3de;
+  --color-led-bronze: #a58b58;
+  --color-led-white: #ffffff;
+
+  /* Financial semantics — fixed economic meaning, never direction */
+  --color-led-favorable: #237a57;
+  --color-led-unfavorable: #b42318;
+  --color-led-attention: #b45309;
+  --color-led-info: #285d9a;
+  --color-led-unverified: #64736d;
+
+  /* Legacy brand scale re-pointed to institutional bronze */
+  --color-brand-50: #f7f4ec;
+  --color-brand-100: #ede7d7;
+  --color-brand-200: #ddd3ba;
+  --color-brand-300: #c8b896;
+  --color-brand-400: #b3a078;
+  --color-brand-500: #a58b58;
+  --color-brand-600: #87714a;
+  --color-brand-700: #68573a;
+  --color-brand-800: #4a3d2a;
+  --color-brand-900: #2b2418;
+
+  /* Legacy surface scale re-pointed to ivory -> deep infrastructure green */
+  --color-surface-50: #f7f8f5;
+  --color-surface-100: #e8edea;
+  --color-surface-200: #d5ded9;
+  --color-surface-300: #b0bfb9;
+  --color-surface-400: #8a9c96;
+  --color-surface-500: #5c6d67;
+  --color-surface-600: #3d4c47;
+  --color-surface-700: #2a3733;
+  --color-surface-800: #17231f;
+  --color-surface-900: #0d1a16;
+  --color-surface-950: #081c17;
 }
 
 /* Fallback for dynamic lead score widths */
@@ -87,8 +109,135 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle text selection — muted gold */
+/* Text selection — capital green tint */
 ::selection {
-  background-color: rgba(196, 149, 106, 0.25);
-  color: #f1f5f9;
+  background-color: rgba(35, 122, 87, 0.18);
+  color: #17231f;
+}
+
+/* ─── LIDS base element rules ──────────────────────────────────────────────── */
+
+body {
+  background-color: var(--color-led-ivory);
+  color: var(--color-led-graphite);
+}
+
+/* Focus is always visible and always institutional */
+:focus-visible {
+  outline: 2px solid var(--color-led-capital);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ─── LIDS utilities ──────────────────────────────────────────────────────── */
+
+/* Content container: 1320px editorial, 1440px dense financial */
+.led-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+.led-container-wide {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .led-container,
+  .led-container-wide {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .led-container,
+  .led-container-wide {
+    padding-inline: 64px;
+  }
+}
+
+/* Section rhythm: 48-64 mobile, 64-80 tablet, 96-128 desktop */
+.led-section {
+  padding-block: 56px;
+}
+@media (min-width: 768px) {
+  .led-section {
+    padding-block: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  .led-section {
+    padding-block: 112px;
+  }
+}
+
+/* Eyebrow label above a heading */
+.led-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-led-slate);
+}
+
+/* Section heading scale */
+.led-h1 {
+  font-size: 38px;
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.led-h2 {
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .led-h1 {
+    font-size: 64px;
+  }
+  .led-h2 {
+    font-size: 44px;
+  }
+}
+
+/* Financial typography */
+.led-tnum {
+  font-variant-numeric: tabular-nums;
+}
+.led-figure {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.led-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces */
+.led-card {
+  background-color: var(--color-led-white);
+  border: 1px solid var(--color-led-line);
+  border-radius: 6px;
+}
+.led-card-dark {
+  background-color: var(--color-led-deep);
+  border: 1px solid rgba(220, 227, 222, 0.14);
+  border-radius: 6px;
+  color: var(--color-led-ivory);
+}
+.led-hairline {
+  border-color: var(--color-led-line);
+}
+
+/* Illustrative-data marker: a standing label, not decoration */
+.led-figure-note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-led-slate);
 }

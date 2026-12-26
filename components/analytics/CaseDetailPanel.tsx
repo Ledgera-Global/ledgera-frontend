@@ -201,11 +201,11 @@ interface LinkedInterventionPanelProps {
 }
 
 /**
- * The recovery's evidence trail.
+ * The evidence trail behind a recovery.
  *
- * A case linked to an intervention shows that intervention's grade right beside
- * the money. "Directional only" next to a recovery amount is the honest reading:
- * something moved, and nothing here proves the intervention moved it.
+ * A case linked to an intervention shows the grade of that intervention right
+ * beside the money. "Directional only" next to a recovery amount is the honest
+ * reading: something moved, and nothing here proves the intervention moved it.
  */
 function LinkedInterventionPanel({
   linkedInterventionId,
@@ -240,7 +240,7 @@ function LinkedInterventionPanel({
 
       {loading ? (
         <p className="mt-3 text-xs text-surface-500">
-          Reading that intervention's measurement.
+          Reading the measurement for that intervention.
         </p>
       ) : attribution === null ? (
         <p className="mt-3 text-sm leading-relaxed text-surface-300">
@@ -255,7 +255,7 @@ function LinkedInterventionPanel({
             {GRADE_LABEL[attribution.grade]}
           </span>
           <p className="text-sm leading-relaxed text-surface-300">
-{GRADE_EXPLANATION[attribution.grade]}
+            {GRADE_EXPLANATION[attribution.grade]}
           </p>
           <p className="text-sm leading-relaxed text-surface-400">
             {attribution.headline}

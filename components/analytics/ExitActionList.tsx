@@ -29,7 +29,7 @@ export default function ExitActionList({ actions }: { actions: ExitAction[] }) {
           What Is On The Table ({actions.length} gaps)
         </h3>
         <span className="text-xs text-surface-500">
-          Ranked by dollars at today's earnings
+          Ranked by dollars at current earnings
         </span>
       </div>
 

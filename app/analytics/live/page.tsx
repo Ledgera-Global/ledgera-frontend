@@ -149,7 +149,7 @@ export default function LiveVisibilityPage() {
                   A source is <span className="text-white">connected</span> when
                   Ledgera holds working credentials for it, and{" "}
                   <span className="text-white">current</span> when the last sync
-                  landed inside that source's own cadence. Those are
+                  landed inside the cadence of that source. Those are
                   different claims and they are shown separately.
                 </span>
               </li>

@@ -41,7 +41,6 @@ export default function LossSpotlight({
   const [error, setError] = useState<string | null>(null);
   const [cashFlow, setCashFlow] = useState<CashFlowResponse | null>(null);
   const [leakage, setLeakage] = useState<LeakageScoreResponse | null>(null);
-  const [triggered, setTriggered] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(countdownSeconds);
 
   const netLossDollars = useMemo(() => {
@@ -50,6 +49,11 @@ export default function LossSpotlight({
   }, [cashFlow]);
 
   const isLossOverThreshold = (cashFlow?.realCashFlow ?? 0) <= -Math.abs(lossThresholdDollars);
+
+  // The spotlight is on once the numbers have arrived and the loss clears the
+  // threshold. Both are known during render, so this is derived rather than
+  // stored: nothing needs to write it from an effect on mount.
+  const triggered = !loading && isLossOverThreshold;
 
   useEffect(() => {
     let cancelled = false;
@@ -98,16 +102,16 @@ export default function LossSpotlight({
   }, [companyId]);
 
   useEffect(() => {
-    if (loading) return;
-    if (!isLossOverThreshold) { setTriggered(false); setSecondsLeft(countdownSeconds); return; }
-    setTriggered(true);
-    setSecondsLeft(countdownSeconds);
+    if (!triggered) return;
     const startAt = Date.now();
-    const tick = () => { setSecondsLeft(Math.max(0, countdownSeconds - Math.floor((Date.now() - startAt) / 1000))); };
-    tick();
+    const tick = () => {
+      setSecondsLeft(
+        Math.max(0, countdownSeconds - Math.floor((Date.now() - startAt) / 1000))
+      );
+    };
     const interval = setInterval(tick, 250);
     return () => clearInterval(interval);
-  }, [loading, isLossOverThreshold, countdownSeconds]);
+  }, [triggered, countdownSeconds]);
 
   if (loading) return (
     <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">

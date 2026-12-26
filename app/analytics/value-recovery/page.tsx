@@ -26,27 +26,18 @@ export default function ValueRecoveryPage() {
   const { user, loading: authLoading } = useAuth();
   const companyId = user?.companyId ?? null;
 
-  const [report, setReport] = useState<ValueRecoveryReport | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  type LedgerRead =
+    | { companyId: string; ok: true; report: ValueRecoveryReport }
+    | { companyId: string; ok: false; message: string };
+
+  const [ledgerRead, setLedgerRead] = useState<LedgerRead | null>(null);
 
   useEffect(() => {
     // Wait for the session: the ledger needs this account's company, and
     // asking before it resolves would fetch the wrong tenant or 401.
-    if (authLoading) return;
-
-    if (!companyId) {
-      // Signed out. Clear any previous report rather than leaving another
-      // company's figures on screen behind a spinner.
-      setReport(null);
-      setError(null);
-      setLoading(false);
-      return;
-    }
+    if (authLoading || companyId === null) return;
 
     let cancelled = false;
-    setLoading(true);
-    setError(null);
 
     (async () => {
       try {
@@ -58,17 +49,18 @@ export default function ValueRecoveryPage() {
           throw new Error(body?.error ?? `Request failed (${res.status})`);
         }
         const data = (await res.json()) as ValueRecoveryReport;
-        if (!cancelled) setReport(data);
+        if (!cancelled) setLedgerRead({ companyId, ok: true, report: data });
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "The value recovery ledger could not be loaded."
-          );
+          setLedgerRead({
+            companyId,
+            ok: false,
+            message:
+              err instanceof Error
+                ? err.message
+                : "The value recovery ledger could not be loaded.",
+          });
         }
-      } finally {
-        if (!cancelled) setLoading(false);
       }
     })();
 
@@ -76,6 +68,15 @@ export default function ValueRecoveryPage() {
       cancelled = true;
     };
   }, [authLoading, companyId]);
+
+  // Every read carries the company it was fetched for. Deriving the three
+  // display values from that stamp means a signed-out session, or a company the
+  // session just switched to, shows nothing rather than another company's
+  // ledger, and nothing is written during the effect itself.
+  const current = ledgerRead !== null && ledgerRead.companyId === companyId ? ledgerRead : null;
+  const report = current?.ok === true ? current.report : null;
+  const error = current?.ok === false ? current.message : null;
+  const loading = companyId !== null && current === null;
 
   return (
     <div className="min-h-screen bg-surface-950 text-surface-100">

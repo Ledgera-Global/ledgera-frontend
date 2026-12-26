@@ -30,13 +30,22 @@ type MeResponse = {
 export default function InternalGuard({ children }: { children: ReactNode }) {
   const { user, token, loading } = useAuth();
   const router = useRouter();
-  const [verification, setVerification] = useState<Verification>("checking");
+  const [serverVerification, setServerVerification] =
+    useState<Verification>("checking");
+
+  // A missing session is known from context during render, so it is derived
+  // rather than written into state by an effect: no first paint of a spinner
+  // for a visitor we already know is signed out, and no state update on mount.
+  const verification: Verification = loading
+    ? "checking"
+    : !user
+      ? "denied"
+      : serverVerification;
 
   useEffect(() => {
     if (loading) return;
 
     if (!user) {
-      setVerification("denied");
       router.replace("/internal/login");
       return;
     }
@@ -59,7 +68,7 @@ export default function InternalGuard({ children }: { children: ReactNode }) {
         if (!res.ok) {
           // No live session: send them to the internal sign-in rather than the
           // customer login, so the two front doors stay distinct.
-          setVerification("denied");
+          setServerVerification("denied");
           router.replace("/internal/login");
           return;
         }
@@ -68,16 +77,16 @@ export default function InternalGuard({ children }: { children: ReactNode }) {
         if (cancelled) return;
 
         if (isLedgeraEmployee(body.user)) {
-          setVerification("granted");
+          setServerVerification("granted");
           return;
         }
 
         // A real, valid session that simply is not Ledgera staff.
-        setVerification("denied");
+        setServerVerification("denied");
         router.replace("/dashboard");
       } catch {
         if (cancelled) return;
-        setVerification("denied");
+        setServerVerification("denied");
       }
     }
 

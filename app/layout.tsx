@@ -2,17 +2,22 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 import { AuthProvider } from "../lib/auth-context";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// LIDS typefaces (docs/design-system.md §3): Inter for interface,
+// IBM Plex Mono for financial identifiers, timestamps, and record IDs.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
 // GA4 Measurement ID for the ledgerahq.com web data stream.
@@ -25,7 +30,7 @@ const GA_MEASUREMENT_ID = "G-YXV6J1TX4F";
 export const metadata: Metadata = {
   title: "Ledgera Global | Institutional Financial Intelligence",
   description:
-    "Ledgera gives home services and industrial contractors institutional visibility into profit leakage, cash flow, technician efficiency, and recovery automation, so they can stop losing money and start scaling.",
+    "Ledgera Global gives home services and industrial contractors institutional visibility into profit leakage, cash flow, technician efficiency, and recovery automation, so they can stop losing money and start scaling.",
   keywords: [
     "home services",
     "HVAC",
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
     description:
       "Real-time profit leakage detection, cash flow visibility, and recovery automation for home services and industrial contractors.",
     type: "website",
-    siteName: "Ledgera",
+    siteName: "Ledgera Global",
   },
   twitter: {
     card: "summary_large_image",
@@ -78,7 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${plexMono.variable} font-sans antialiased`}
       >
         <AuthProvider>{children}</AuthProvider>
         <SpeedInsights />

@@ -147,9 +147,9 @@ export default function CaseCloseOutForm({
       </label>
       <p className="mt-2 text-xs leading-relaxed text-surface-500">
         Link an intervention when the recovery came from a vendor or process
-        change. The credit then carries that intervention's attribution
-        grade, so a directional observation cannot be presented as a measured
-        result.
+        change. The credit then carries the attribution grade of that
+        intervention, so a directional observation cannot be presented as a
+        measured result.
       </p>
 
       {closes && (

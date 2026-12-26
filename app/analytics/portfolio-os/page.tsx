@@ -5,7 +5,7 @@ import PortfolioCapitalAllocationPanel from "@/components/analytics/portfolio/Po
 import PortfolioCompanyTable from "@/components/analytics/portfolio/PortfolioCompanyTable";
 import PortfolioPriorityList from "@/components/analytics/portfolio/PortfolioPriorityList";
 import PortfolioStatTile from "@/components/analytics/portfolio/PortfolioStatTile";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePortfolioDashboard, usePortfolioList } from "@/lib/portfolio/usePortfolioOs";
 import { ROLE_LABELS } from "@/lib/portfolioOsDisplay";
 
@@ -33,14 +33,13 @@ import {
 export default function PortfolioOsPage() {
   const { portfolios, loading: listLoading, failed: listFailed } =
     usePortfolioList();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [chosenId, setChosenId] = useState<string | null>(null);
 
-  // Default to the first portfolio the caller belongs to once the list lands.
-  useEffect(() => {
-    if (selectedId === null && portfolios.length > 0) {
-      setSelectedId(portfolios[0].portfolioId);
-    }
-  }, [portfolios, selectedId]);
+  // The picker opens on the first portfolio the caller belongs to. Deriving that
+  // default from the list means the first paint is already correct, instead of
+  // rendering an empty dashboard for one pass and then writing the choice back
+  // into state from an effect.
+  const selectedId = chosenId ?? portfolios[0]?.portfolioId ?? null;
 
   const { overview, companies, allocation, loading, failed } =
     usePortfolioDashboard(selectedId);
@@ -59,7 +58,7 @@ export default function PortfolioOsPage() {
           <p className="text-surface-400 max-w-2xl">
             Every company you hold, compared on the same measurements, ranked by
             where the next dollar earns most. Figures are computed from each
-            company's own connected data; companies that have not synced are
+            own connected data for this company; companies that have not synced are
             named rather than counted as zero.
           </p>
           <Link
@@ -109,7 +108,7 @@ export default function PortfolioOsPage() {
                     </span>
                     <select
                       value={selectedId ?? ""}
-                      onChange={(event) => setSelectedId(event.target.value)}
+                      onChange={(event) => setChosenId(event.target.value)}
                       className="rounded-lg border border-white/10 bg-surface-900 px-3 py-2 text-sm text-white"
                     >
                       {portfolios.map((portfolio) => (
@@ -143,7 +142,7 @@ export default function PortfolioOsPage() {
             {!loading && failed && (
               <div className="rounded-2xl border border-white/10 p-8 text-center">
                 <p className="text-surface-300 font-medium">
-                  This portfolio's reports could not be loaded.
+                  The reports for this portfolio could not be loaded.
                 </p>
                 <p className="text-sm text-surface-500 mt-2">
                   No figures are shown rather than showing zeroes, because a

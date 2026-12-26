@@ -156,9 +156,9 @@ export default function AcquisitionIntelligencePage() {
                     otherwise.
                   </MethodologyLine>
                   <MethodologyLine>
-                    Post-close revenue and EBITDA are annualised from the most
-                    recent recorded window using that window's own length,
-                    then measured against the annual figures in the underwriting.
+                    Post-close revenue and EBITDA are annualised from the most recent
+                    recorded window, using the length of that window, then measured
+                    against the annual figures in the underwriting.
                   </MethodologyLine>
                   <MethodologyLine>
                     Earnings delivery is weighted heaviest of the six dimensions.

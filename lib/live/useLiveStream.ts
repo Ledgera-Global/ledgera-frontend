@@ -104,18 +104,24 @@ export function useLiveStream(
     });
   }, []);
 
+  // The retry timer has to call `connect` again from inside `connect`, which
+  // reading the callback directly would not allow: the identifier is captured
+  // before it is initialised. The ref is kept current by the mount effect
+  // below, so a retry still uses the latest callback for this company.
+  const connectRef = useRef<() => void>(() => { });
+
   const connect = useCallback(() => {
     if (!mountedRef.current) return;
 
     if (!enabled) {
       // Nothing to open, and nothing to retry: the preview has no session, so
-      // the stream route would refuse every attempt.
-      setStreamStatus("offline");
+      // the stream route would refuse every attempt. That status is derived on
+      // the way out instead of being written here, so opening the stream from
+      // the mount effect writes no state during that effect.
       return;
     }
 
     sourceRef.current?.close();
-    setStreamStatus(attemptsRef.current === 0 ? "connecting" : "reconnecting");
 
     const source = new EventSource(`/api/live/${companyId}/stream`);
     sourceRef.current = source;
@@ -178,7 +184,7 @@ export function useLiveStream(
       const delay =
         BACKOFF_MS[Math.min(attemptsRef.current - 1, BACKOFF_MS.length - 1)];
       setStreamStatus("reconnecting");
-      timerRef.current = setTimeout(connect, delay);
+      timerRef.current = setTimeout(() => connectRef.current(), delay);
     });
   }, [companyId, enabled, mergeEvents]);
 
@@ -186,11 +192,15 @@ export function useLiveStream(
     if (!enabled) return;
     attemptsRef.current = 0;
     if (timerRef.current) clearTimeout(timerRef.current);
+    // A reader who asks to retry should see the attempt start, and this runs
+    // from a click, not from an effect.
+    setStreamStatus("connecting");
     connect();
   }, [connect, enabled]);
 
   useEffect(() => {
     mountedRef.current = true;
+    connectRef.current = connect;
     connect();
 
     return () => {
@@ -205,7 +215,9 @@ export function useLiveStream(
     identity,
     events,
     connections,
-    streamStatus,
+    // A preview has no session, so there is nothing to stream and nothing to
+    // report about a stream: it is offline by definition.
+    streamStatus: enabled ? streamStatus : "offline",
     lastFrameAt,
     reconnect,
   };

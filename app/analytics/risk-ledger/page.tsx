@@ -7,7 +7,7 @@ import RiskSignalList from "@/components/analytics/RiskSignalList";
 import { useEffect, useState } from "react";
 import { Gauge } from "@/components/analytics/Gauge";
 import { LoadingSkeleton } from "@/components/layouts/LoadingSkeleton";
-import { fetchJson } from "@/lib/api/client";
+import { fetchJsonResult } from "@/lib/api/client";
 import { RISK_LEDGER_DEMO } from "@/lib/data/riskLedgerDemo";
 import type { CorporateRiskLedger } from "@/lib/types/riskLedger";
 
@@ -32,20 +32,52 @@ const COMPANY_ID = "companyA";
 export default function RiskLedgerPage() {
   const [ledger, setLedger] = useState<CorporateRiskLedger>(RISK_LEDGER_DEMO);
   const [loading, setLoading] = useState(true);
+  const [unavailable, setUnavailable] = useState(false);
+  const [headerSource, setHeaderSource] = useState<
+    "live" | "demo" | "unknown"
+  >("unknown");
 
   useEffect(() => {
     (async () => {
-      const data = await fetchJson(
-        `/api/insurance/${COMPANY_ID}/risk-ledger`,
-        RISK_LEDGER_DEMO
+      const result = await fetchJsonResult<CorporateRiskLedger>(
+        `/api/insurance/${COMPANY_ID}/risk-ledger`
       );
-      setLedger(data);
+      if (!result.ok) {
+        setUnavailable(true);
+        setLoading(false);
+        return;
+      }
+      setLedger(result.data);
+      setHeaderSource(result.source);
       setLoading(false);
     })();
   }, []);
 
   const verdict = riskScoreVerdict(ledger.riskScore);
   const counts = countExposures(ledger.exposures.map((e) => e.state));
+
+  // Illustrative until every source proves otherwise: the demo header, a demo
+  // or mixed body, a demo operating profile, or a portfolio no provider
+  // answered all mean these are not the company's own figures.
+  const isIllustrative =
+    headerSource === "demo" ||
+    ledger.dataSource === "demo" ||
+    ledger.dataSource === "mixed" ||
+    ledger.profileBasis === "demo" ||
+    ledger.sources.every((s) => !s.connected);
+
+  const provenanceNotice = isIllustrative
+    ? {
+        title:
+          ledger.dataSource === "live" && ledger.profileBasis !== "live"
+            ? "Exposure is illustrative."
+            : "Illustrative portfolio.",
+        detail:
+          ledger.dataSource === "live"
+            ? "The insurance portfolio came from a connected provider, but exposure is measured against the representative operating profile until your own financials are modelled."
+            : "No insurance provider answered for this company, so no portfolio is being asserted as yours. Connect an agency system to read your own coverage.",
+      }
+    : null;
 
   return (
     <div className="min-h-screen bg-surface-950 text-surface-100">
@@ -77,8 +109,25 @@ export default function RiskLedgerPage() {
 
           {loading ? (
             <LoadingSkeleton count={3} />
+          ) : unavailable ? (
+            <div className="rounded-2xl border border-red-400/25 bg-red-400/5 p-8">
+              <h2 className="text-lg font-semibold text-red-200">
+                Risk ledger unavailable
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-surface-300">
+                The risk ledger could not be read. Nothing is shown in its
+                place — a coverage verdict drawn from a sample would be worse
+                than an honest blank. Reload to try again.
+              </p>
+            </div>
           ) : (
             <div className="space-y-8">
+              {provenanceNotice ? (
+                <div className="rounded-2xl border border-amber-400/25 bg-amber-400/5 p-5 text-sm leading-relaxed text-amber-100">
+                  <span className="font-semibold">{provenanceNotice.title}</span>{" "}
+                  {provenanceNotice.detail}
+                </div>
+              ) : null}
               {/* Verdict */}
               <div className="rounded-[2rem] border border-brand-400/20 bg-gradient-to-br from-brand-500/[0.08] to-white/[0.02] p-8">
                 <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start">

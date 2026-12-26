@@ -15,8 +15,8 @@ import type { AcquisitionPeriodReading } from "@/lib/types/acquisitionIntelligen
  *
  * Each row also carries where its figures came from. `recorded` means somebody
  * reported them for this deal; `derived` means they were reconstructed from the
- * company's own records because nobody did. Both are usable, but only one of
- * them was ever checked by a person against the target's books.
+ * company records because nobody did. Both are usable, but only one of them was
+ * ever checked by a person against the target books.
  */
 
 interface AcquisitionMeasurementWindowsProps {
@@ -90,8 +90,8 @@ export default function AcquisitionMeasurementWindows({
       </ul>
 
       <p className="mt-4 border-t border-white/5 pt-4 text-xs text-surface-500">
-        Revenue and EBITDA from {latest.label} are annualised by the window's own
-        length and compared against the annual figures written at close.
+        Revenue and EBITDA from {latest.label} are annualised by the length of the
+        window and compared against the annual figures written at close.
       </p>
     </div>
   );
@@ -107,7 +107,7 @@ function Cell({ label, value }: { label: string; value: number | null }) {
 }
 
 /**
- * Where a window's figures came from.
+ * Where the figures in a window came from.
  *
  * Worded rather than colour-coded alone, because "derived" is not a warning —
  * it is a different, usually weaker, kind of evidence, and the difference
@@ -127,7 +127,7 @@ function SourceChip({ source }: { source: AcquisitionPeriodReading["source"] }) 
 
   return (
     <span
-      title="Reconstructed from the company's own records; not reported against this acquisition."
+      title="Reconstructed from company records; not reported against this acquisition."
       className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300"
     >
       Derived

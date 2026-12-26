@@ -270,4 +270,6 @@ export const RISK_LEDGER_DEMO: CorporateRiskLedger = {
     },
   ],
   riskScore: 13,
+  dataSource: "demo",
+  profileBasis: "demo",
 };

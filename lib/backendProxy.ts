@@ -157,6 +157,16 @@ export async function handleApiGet<T>(
      * call for different actions, and only one of them is true.
      */
     passThroughUnavailable?: boolean;
+    /**
+     * Preserve a backend 404 for a record that does not exist.
+     *
+     * Most proxied reads treat a 404 as a broken upstream path and answer 502.
+     * A record-specific read is different: the backend found the company and
+     * answered that this case or intervention is not in it. Turning that into
+     * 502 sends an operator looking for an outage that does not exist. Only a
+     * JSON body with the backend's own error/detail fields is forwarded.
+     */
+    passThroughNotFound?: boolean;
   }
 ): Promise<
   NextResponse<T | { error: string; detail?: string } | { found: false; detail: string }>
@@ -246,6 +256,37 @@ export async function handleApiGet<T>(
     ) {
       headers.set(DATA_SOURCE_HEADER, "live");
       return NextResponse.json({ found: false, detail: err.body }, { headers });
+    }
+
+    // A backend that answered with 404 and a record-specific JSON reason has
+    // answered the question correctly: this record is not in this company.
+    // Turning that into 502 sends an operator looking for an outage that does
+    // not exist. Keep the status and only the backend's own error/detail text.
+    if (
+      options?.passThroughNotFound === true &&
+      err instanceof BackendFetchError &&
+      err.status === 404
+    ) {
+      headers.set(DATA_SOURCE_HEADER, "live");
+
+      let error = "Record not found";
+      let detail: string | undefined;
+      try {
+        const parsed = JSON.parse(err.body) as { error?: string; detail?: string };
+        if (typeof parsed.error === "string" && parsed.error.trim()) {
+          error = parsed.error;
+        }
+        if (typeof parsed.detail === "string" && parsed.detail.trim()) {
+          detail = parsed.detail;
+        }
+      } catch {
+        // A non-JSON error page is not safe to forward; the 404 status stands.
+      }
+
+      return NextResponse.json(
+        detail === undefined ? { error } : { error, detail },
+        { status: 404, headers }
+      );
     }
 
     // A backend that answered with 503 answered. Reporting that as 502 would

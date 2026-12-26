@@ -28,6 +28,14 @@ type TeamResponse =
   | { user: TeamUser; inviteLink: string }
   | TeamUser[];
 
+/** The list endpoint has answered with both a bare array and an object. */
+async function readTeam(): Promise<TeamUser[]> {
+  const res = await fetchJson<TeamResponse>("/api/admin/team", { users: [] });
+  if (Array.isArray(res)) return res;
+  if (res && "users" in res) return res.users;
+  return [];
+}
+
 export default function WorkforceTeamPage() {
   const [email, setEmail] = useState("");
   const [lastName, setLastName] = useState("");
@@ -41,20 +49,31 @@ export default function WorkforceTeamPage() {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetchJson<TeamResponse>("/api/admin/team", { users: [] });
-      if (Array.isArray(res)) {
-        setTeam(res);
-      } else if (res && "users" in res) {
-        setTeam(res.users);
-      }
+      setTeam(await readTeam());
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load team.");
     }
   }, []);
 
+  // The first read runs here rather than through `load`, so the effect starts
+  // with an await and never writes state on the render that mounts it. Every
+  // later read (after creating, offboarding, restoring) still goes through
+  // `load`, which is called from a click handler and can set state freely.
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    readTeam()
+      .then((users) => {
+        if (!cancelled) setTeam(users);
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) {
+          setError(e instanceof Error ? e.message : "Failed to load team.");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -118,7 +137,7 @@ export default function WorkforceTeamPage() {
         <p className="mt-1 max-w-2xl text-sm text-surface-400">
           Invite Ledgera Global staff and executives. Each invite generates a one-time link the person
           uses to set a password and sign in. Offboarding disables the account and ends its sessions;
-          it does not delete the person's history.
+          it does not delete the history of that person.
         </p>
       </div>
 

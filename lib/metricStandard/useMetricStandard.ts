@@ -73,7 +73,7 @@ export function useMetricStandard(): MetricStandardState {
     status: null,
   });
   const [loading, setLoading] = useState(true);
-  const [loadingQuote, setLoadingQuote] = useState(false);
+  const [loadedQuoteFor, setLoadedQuoteFor] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -98,48 +98,51 @@ export function useMetricStandard(): MetricStandardState {
     };
   }, []);
 
-  const loadQuote = useCallback(async (metricId: string): Promise<void> => {
-    setLoadingQuote(true);
-
-    const read = await readSourced<LatestMetricResponse | LatestMetricRead>(
-      `/api/metric-standard/${COMPANY_ID}/metrics/${encodeURIComponent(metricId)}`
-    );
-
-    setQuoteRead({ data: null, source: read.source, status: read.status });
-
-    if (read.data === null) {
-      // Unknown, not empty. The previous metric's figure is cleared first:
-      // leaving it on screen beneath a new heading would show one metric's
-      // number as another's.
-      setSnapshot(null);
-      setVerification(null);
-      setQuoteState("unreadable");
-      setQuoteDetail(null);
-      setLoadingQuote(false);
-      return;
-    }
-
-    if (isAbsent(read.data)) {
-      setSnapshot(null);
-      setVerification(null);
-      setQuoteState("none");
-      setQuoteDetail(read.data.detail);
-      setLoadingQuote(false);
-      return;
-    }
-
-    setSnapshot(read.data.snapshot);
-    setVerification(read.data.verification);
-    setStorage(read.data.storage);
-    setQuoteState("quoted");
-    setQuoteDetail(null);
-    setLoadingQuote(false);
-  }, []);
-
   useEffect(() => {
     if (selectedId === null) return;
-    void loadQuote(selectedId);
-  }, [selectedId, loadQuote]);
+    let cancelled = false;
+
+    void (async () => {
+      const read = await readSourced<LatestMetricResponse | LatestMetricRead>(
+        `/api/metric-standard/${COMPANY_ID}/metrics/${encodeURIComponent(selectedId)}`
+      );
+      if (cancelled) return;
+
+      setQuoteRead({ data: null, source: read.source, status: read.status });
+      // Stamped with the metric the figure belongs to, so a response that lands
+      // after the operator picked another metric cannot appear beneath the new
+      // metric's heading.
+      setLoadedQuoteFor(selectedId);
+
+      if (read.data === null) {
+        // Unknown, not empty. The previous figure is cleared rather than left
+        // on screen, which would show one metric's number as another's.
+        setSnapshot(null);
+        setVerification(null);
+        setQuoteState("unreadable");
+        setQuoteDetail(null);
+        return;
+      }
+
+      if (isAbsent(read.data)) {
+        setSnapshot(null);
+        setVerification(null);
+        setQuoteState("none");
+        setQuoteDetail(read.data.detail);
+        return;
+      }
+
+      setSnapshot(read.data.snapshot);
+      setVerification(read.data.verification);
+      setStorage(read.data.storage);
+      setQuoteState("quoted");
+      setQuoteDetail(null);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedId]);
 
   const selected = useMemo(
     () => policy.policy.find((entry) => entry.definition.id === selectedId) ?? null,
@@ -149,6 +152,10 @@ export function useMetricStandard(): MetricStandardState {
   const select = useCallback((metricId: string) => {
     setSelectedId(metricId);
   }, []);
+
+  // Derived, so selecting another metric shows the loading state on the same
+  // render that swapped the heading, with no state written during the effect.
+  const loadingQuote = selectedId !== null && loadedQuoteFor !== selectedId;
 
   const source = combineDataSources([policyRead, quoteRead]);
 

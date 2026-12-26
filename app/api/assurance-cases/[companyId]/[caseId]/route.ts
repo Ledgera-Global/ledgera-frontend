@@ -26,7 +26,11 @@ export async function GET(
     req,
     p,
     `/assurance-cases/${p.companyId}/cases/${p.caseId}`,
-    demo
+    demo,
+    // The backend returns 404 when this case is not in the caller's company.
+    // That is an answer, not a proxy outage; the collection route stays 502
+    // on 404 because there a missing path means the upstream route is wrong.
+    { passThroughNotFound: true }
   );
 }
 

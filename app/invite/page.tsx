@@ -14,9 +14,13 @@ function InviteForm() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (!token) setError("Missing invite token. Ask an admin for a fresh invite link.");
-  }, [token]);
+  // A link with no token cannot work, and that is known at render time rather
+  // than something to discover in an effect. Deriving it keeps the message on
+  // screen from the first paint and leaves the state slot free for submit
+  // failures.
+  const missingTokenError = token
+    ? ""
+    : "Missing invite token. Ask an admin for a fresh invite link.";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,9 +63,9 @@ function InviteForm() {
           {success}
         </div>
       )}
-      {error && (
+      {(error || missingTokenError) && (
         <div className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
-          {error}
+          {error || missingTokenError}
         </div>
       )}
 

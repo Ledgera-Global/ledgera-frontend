@@ -186,7 +186,7 @@ export default function BenchmarksPage() {
                 <h2 className="text-lg font-semibold text-white">Metric detail</h2>
                 <p className="text-sm text-surface-500 mt-1">
                   A percentile is the share of the cohort you outperform. It is interpolated
-                  between the cohort's measured quartiles, and it is published only for cohorts
+                  between the measured quartiles for the cohort, and it is published only for cohorts
                   of 30 companies or more.
                 </p>
               </div>
@@ -214,7 +214,7 @@ export default function BenchmarksPage() {
 
             {counts.unmeasured > 0 && (
               <p className="text-xs text-surface-500 leading-5 mt-4">
-                {counts.unmeasured} of this platform's defined metrics cannot be computed from
+                {counts.unmeasured} of the metrics this platform defines cannot be computed from
                 the data currently held, either in general or for this company. They are shown
                 as not measured and are excluded from every cohort rather than counted as zero,
                 because a zero would drag the distribution for companies that do have a figure.

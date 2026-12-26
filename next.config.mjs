@@ -1,3 +1,5 @@
+import { withSentryConfig } from "@sentry/nextjs";
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -17,8 +19,6 @@ const nextConfig = {
   },
 };
 
-const { withSentryConfig } = require("@sentry/nextjs");
-
 const sentryWebpackOptions = {
   authToken: process.env.SENTRY_AUTH_TOKEN,
   org: "ledgera-global-inc",
@@ -26,4 +26,4 @@ const sentryWebpackOptions = {
   silent: true,
 };
 
-module.exports = withSentryConfig(nextConfig, sentryWebpackOptions);
+export default withSentryConfig(nextConfig, sentryWebpackOptions);

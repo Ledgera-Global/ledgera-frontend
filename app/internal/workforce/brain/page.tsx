@@ -221,7 +221,7 @@ export default function CompanyBrainPage() {
 
                         {saveError ? <Notice tone="error">{saveError}</Notice> : null}
                         {savedTitle ? (
-                            <Notice tone="success">Saved "{savedTitle}".</Notice>
+                            <Notice tone="success">{`Saved "${savedTitle}".`}</Notice>
                         ) : null}
 
                         <PrimaryButton type="submit" disabled={saving || !title.trim() || !body.trim()}>

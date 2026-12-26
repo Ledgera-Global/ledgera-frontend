@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchJson } from "@/lib/api/client";
 
 import type {
@@ -80,51 +80,57 @@ export function usePortfolioDashboard(
     null
   );
   const [allocation, setAllocation] = useState<CapitalAllocation | null>(null);
-  const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
-
-  const load = useCallback(async (id: string, cancelled: () => boolean) => {
-    setLoading(true);
-    setFailed(false);
-    const base = `/api/portfolio/${encodeURIComponent(id)}`;
-    const [overviewResult, companiesResult, allocationResult] =
-      await Promise.all([
-        fetchJson<PortfolioOverview | null>(`${base}/overview`, null),
-        fetchJson<PortfolioCompaniesResponse | null>(`${base}/companies`, null),
-        fetchJson<CapitalAllocation | null>(`${base}/capital-allocation`, null),
-      ]);
-    if (cancelled()) return;
-    if (
-      overviewResult === null ||
-      companiesResult === null ||
-      allocationResult === null
-    ) {
-      setFailed(true);
-    } else {
-      setOverview(overviewResult);
-      setCompanies(companiesResult);
-      setAllocation(allocationResult);
-    }
-    setLoading(false);
-  }, []);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!portfolioId) {
-      setOverview(null);
-      setCompanies(null);
-      setAllocation(null);
-      setLoading(false);
-      setFailed(false);
-      return;
-    }
+    if (!portfolioId) return;
     let isCancelled = false;
-    void load(portfolioId, () => isCancelled);
+
+    void (async () => {
+      const base = `/api/portfolio/${encodeURIComponent(portfolioId)}`;
+      const [overviewResult, companiesResult, allocationResult] =
+        await Promise.all([
+          fetchJson<PortfolioOverview | null>(`${base}/overview`, null),
+          fetchJson<PortfolioCompaniesResponse | null>(`${base}/companies`, null),
+          fetchJson<CapitalAllocation | null>(`${base}/capital-allocation`, null),
+        ]);
+      if (isCancelled) return;
+
+      // Stamped with the portfolio the three panels belong to, so a late
+      // response cannot be shown under a different portfolio's heading.
+      setLoadedId(portfolioId);
+      if (
+        overviewResult === null ||
+        companiesResult === null ||
+        allocationResult === null
+      ) {
+        setFailed(true);
+      } else {
+        setOverview(overviewResult);
+        setCompanies(companiesResult);
+        setAllocation(allocationResult);
+      }
+    })();
+
     return () => {
       isCancelled = true;
     };
-  }, [portfolioId, load]);
+  }, [portfolioId]);
 
-  return { overview, companies, allocation, loading, failed };
+  // The figures are stamped with the portfolio they came from. Clearing state
+  // inside the effect would mean a synchronous render pass on every selection
+  // change; deriving it means one portfolio's numbers can never be shown under
+  // another portfolio's heading while the next load is in flight.
+  const isCurrent = loadedId === portfolioId;
+
+  return {
+    overview: isCurrent ? overview : null,
+    companies: isCurrent ? companies : null,
+    allocation: isCurrent ? allocation : null,
+    loading: portfolioId === null ? false : !isCurrent,
+    failed: isCurrent ? failed : false,
+  };
 }
 
 /** One comparison matrix for one portfolio. */

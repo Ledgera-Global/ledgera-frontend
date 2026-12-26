@@ -328,8 +328,8 @@ export default function PortfolioPage() {
                 </table>
               </div>
               <p className="mt-3 text-xs text-surface-500">
-                Capital rollup aggregates each company's real Capital Intelligence report. Companies with no job data are
-                shown as "no data" rather than given fabricated metrics.
+                Capital rollup aggregates the real Capital Intelligence report for each company. Companies with no job data are
+                shown as having no data rather than given fabricated metrics.
               </p>
             </section>
           </>
@@ -340,25 +340,30 @@ export default function PortfolioPage() {
 }
 
 function usePortfolio(companyId: string) {
-  const [data, setData] = useState<PortfolioData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState<{
+    companyId: string;
+    data: PortfolioData;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     fetchJson<PortfolioData>(
       `/api/intelligence/${encodeURIComponent(companyId)}/portfolio`,
       EMPTY
     ).then((result) => {
-      if (!cancelled) {
-        setData(result);
-        setLoading(false);
-      }
+      if (!cancelled) setLoaded({ companyId, data: result });
     });
     return () => {
       cancelled = true;
     };
   }, [companyId]);
 
-  return { data, loading };
+  // The answer is stamped with the company it was fetched for. Deriving both
+  // values from that stamp means a slow request for the previous company cannot
+  // land under a new company's heading, and nothing is written during the
+  // effect itself.
+  if (loaded !== null && loaded.companyId === companyId) {
+    return { data: loaded.data, loading: false };
+  }
+  return { data: null, loading: true };
 }

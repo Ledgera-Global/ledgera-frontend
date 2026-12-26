@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchJson } from "@/lib/api/client";
 import { DEFAULT_LIVE_EV } from "@/lib/data/defaults";
-import type { ActivityEvent, LiveEvData, ValueCreationBreakdown } from "@/lib/types/acquisition";
+import type { ActivityEvent, LiveEvData } from "@/lib/types/acquisition";
 import { fmt } from "@/lib/utils/format";
 
 interface LiveEvCardProps {
@@ -67,10 +67,10 @@ export function LiveEvCard({ companyId }: LiveEvCardProps) {
         <span className="text-brand-400">↑ {fmt(d.quarterChange)} this quarter</span>
       </div>
 
-      {/* Value Creation Breakdown - Today's Drivers */}
+      {/* Value creation breakdown, daily drivers */}
       <div className="rounded-xl border border-white/10 bg-surface-900/40 p-4 mb-5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-surface-400 mb-3">
-          Today's Value Creation
+          Value Created Today
         </h3>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
