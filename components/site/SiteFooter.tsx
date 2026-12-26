@@ -69,7 +69,7 @@ export function SiteFooter() {
           </ul>
 
           <p className="max-w-[46rem] text-xs leading-[1.6] text-[#8FA09A]">
-            Ledgera, Inc. Figures shown in product demonstrations are
+            Ledgera Global Inc. Figures shown in product demonstrations are
             illustrative and require validated source data and management
             review. QuickBooks Online is live; other connectors are labelled by
             real status.

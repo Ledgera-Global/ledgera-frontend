@@ -19,9 +19,9 @@ export function ProductDemo() {
 
           <ol className="min-w-0 divide-y divide-led-line border-y border-led-line">
             {DEMO_STATIONS.map((station, index) => (
-              <li key={station.label} className="min-w-0 py-7 first:pt-0 last:pb-0">
-                <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
-                  <span className="led-tnum shrink-0 text-sm font-medium text-led-slate">
+              <li key={station.label} className="min-w-0 py-7">
+                <div className="flex min-w-0 items-baseline gap-4 sm:gap-6">
+                  <span className="led-tnum w-7 shrink-0 text-sm font-medium text-led-slate">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
