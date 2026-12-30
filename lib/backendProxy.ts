@@ -587,6 +587,112 @@ export async function handleApiStream(
   return new Response(upstream.body, { status: 200, headers: streamHeaders });
 }
 /**
+ * A POST that is a read model, not a write.
+ *
+ * Scenario replay and decision reads are POSTs because they carry a request
+ * body, but they mutate nothing. Their non-200 statuses are part of the answer:
+ * 422 means an action is unregistered, 403 means it exceeds the actor's
+ * authority, and 400 means the amount is invalid. Collapsing those into a
+ * generic 500, as `handleApiMutation` deliberately does for writes, would hide
+ * a legitimate refusal behind a fake outage.
+ *
+ * This helper applies the same origin, rate-limit, session and tenant checks as
+ * every other proxy path, then returns the backend's own JSON body with its own
+ * status. A transport failure still becomes a loud 502.
+ */
+export async function handleApiReadModelPost<T>(
+  req: NextRequest,
+  params: { companyId: string },
+  backendPath: string,
+  options?: { timeoutMs?: number }
+): Promise<NextResponse<T | { error: string; detail?: string }>> {
+  const { companyId } = params;
+  const headers = new Headers();
+  applySecurityHeaders(headers);
+
+  const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+  const rl = checkRateLimit(`${ip}:${backendPath}`, {
+    limit: 60,
+    windowSeconds: 15,
+    prefix: "read-model",
+  });
+  if (!rl.allowed) {
+    headers.set("Retry-After", String(Math.ceil((rl.resetAt - Date.now()) / 1000)));
+    return NextResponse.json({ error: "Too many requests" }, { status: 429, headers });
+  }
+
+  const originCheck = validateRequestOrigin(req);
+  if (!originCheck.valid) {
+    return NextResponse.json(
+      { error: originCheck.reason || "Request origin not allowed" },
+      { status: 403, headers }
+    );
+  }
+
+  const userToken = extractUserSessionToken(req);
+  if (!userToken) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401, headers });
+  }
+
+  if (isTokenVerifierConfigured()) {
+    const tokenValidation = verifyApiToken(userToken);
+    if (!tokenValidation.valid) {
+      return NextResponse.json(
+        { error: "Invalid or expired session" },
+        { status: 401, headers }
+      );
+    }
+    if (
+      tokenValidation.companyId &&
+      !isCompanyAccessAuthorized(tokenValidation.companyId, companyId)
+    ) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers });
+    }
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    body = {};
+  }
+
+  let upstream: Response;
+  try {
+    upstream = await fetch(`${resolveBackendUrl()}${backendPath}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${userToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      cache: "no-store",
+      signal: AbortSignal.timeout(options?.timeoutMs ?? BACKEND_FETCH_TIMEOUT_MS),
+    });
+  } catch (err) {
+    console.error(`[backendProxy] read model ${backendPath} failed:`, (err as Error).message);
+    return NextResponse.json(
+      { error: "The backend did not respond." },
+      { status: 502, headers }
+    );
+  }
+
+  const payload = (await upstream.json().catch(() => null)) as
+    | (T & { error?: string; detail?: string })
+    | null;
+
+  if (payload === null) {
+    return NextResponse.json(
+      { error: "The backend returned an unreadable response." },
+      { status: 502, headers }
+    );
+  }
+
+  headers.set(DATA_SOURCE_HEADER, "live");
+  return NextResponse.json(payload, { status: upstream.status, headers });
+}
+
+/**
  * A mutation whose refusal text must reach the person who caused it.
  *
  * `handleApiMutation` deliberately collapses every upstream failure into a
