@@ -25,17 +25,17 @@ export default function InsightPanel({ lead }: InsightPanelProps) {
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">AI Insight</p>
-        <h2 className="mt-2 text-2xl font-semibold text-white">{company}</h2>
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">AI Insight</p>
+        <h2 className="mt-2 text-2xl font-semibold text-led-graphite">{company}</h2>
       </div>
 
-      <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
-        <p className="text-xs uppercase tracking-[0.20em] text-surface-400">Owner takeaway</p>
-        <blockquote className="mt-3 border-l-2 border-brand-500 pl-4 text-base leading-7 text-surface-200">
+      <div className="rounded-[6px] border border-led-line bg-led-white p-6">
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Owner takeaway</p>
+        <blockquote className="mt-3 border-l-2 border-led-capital pl-4 text-base leading-7 text-led-graphite">
           &ldquo;This makes the loss obvious - and tells me the first move to recover it.&rdquo;
         </blockquote>
 
-        <p className="mt-5 text-base leading-7 text-surface-200">{aiReport}</p>
+        <p className="mt-5 text-base leading-7 text-led-graphite">{aiReport}</p>
       </div>
 
       <div className="mt-6">
@@ -47,22 +47,22 @@ export default function InsightPanel({ lead }: InsightPanelProps) {
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400">
+        <div className="rounded-[6px] border border-led-line bg-led-white p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
             Detected Risks
           </h3>
-          <ul className="mt-3 space-y-2 text-sm text-surface-200">
+          <ul className="mt-3 space-y-2 text-sm text-led-graphite">
             <li>Cash flow delay</li>
             <li>Dispatch inefficiency</li>
             <li>Profit leakage</li>
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400">
+        <div className="rounded-[6px] border border-led-line bg-led-white p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
             Suggested Positioning
           </h3>
-          <p className="mt-3 text-sm leading-6 text-surface-200">
+          <p className="mt-3 text-sm leading-6 text-led-graphite">
             Show the owner where money is leaking and connect those losses to a structured recovery path.
           </p>
         </div>

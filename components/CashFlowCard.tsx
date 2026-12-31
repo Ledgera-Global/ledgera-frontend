@@ -58,22 +58,22 @@ export default function CashFlowCard({ companyId, companyLabel }: { companyId: s
   const netIsNegative = (data?.realCashFlow ?? 0) < 0;
 
   return (
-    <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
+    <div className="rounded-[6px] border border-led-line bg-led-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Cash Flow</p>
-          <h3 className="mt-2 text-lg font-semibold text-white">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Cash Flow</p>
+          <h3 className="mt-2 text-lg font-semibold text-led-graphite">
             {companyLabel ?? "Selected Company"}
           </h3>
-          <p className="mt-1 text-sm text-surface-400">Collections vs cash out (MVP)</p>
+          <p className="mt-1 text-sm text-led-slate">Collections vs cash out (MVP)</p>
         </div>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 px-4 py-2">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Real Cash Flow</p>
+        <div className="rounded-[6px] border border-led-line bg-led-ivory px-4 py-2">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Real Cash Flow</p>
           <p
             className={[
-              "mt-1 text-2xl font-semibold",
-              netIsNegative ? "text-red-300" : "text-emerald-300",
+              "mt-1 text-2xl font-semibold tabular-nums",
+              netIsNegative ? "text-led-unfavorable" : "text-led-favorable",
             ].join(" ")}
           >
             {loading ? "N/A" : data ? formatMoney(data.realCashFlow) : "N/A"}
@@ -82,25 +82,25 @@ export default function CashFlowCard({ companyId, companyLabel }: { companyId: s
       </div>
 
       <div className="mt-6 grid gap-3 md:grid-cols-2">
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Cash In</p>
-          <p className="mt-2 text-2xl font-semibold text-white">
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Cash In</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-led-graphite">
             {loading ? "N/A" : data ? formatMoney(data.cashIn) : "N/A"}
           </p>
-          <p className="mt-1 text-sm text-surface-400">Recovered payments</p>
+          <p className="mt-1 text-sm text-led-slate">Recovered payments</p>
         </div>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Cash Out</p>
-          <p className="mt-2 text-2xl font-semibold text-white">
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Cash Out</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-led-graphite">
             {loading ? "N/A" : data ? formatMoney(data.cashOut) : "N/A"}
           </p>
-          <p className="mt-1 text-sm text-surface-400">Payroll + job + QB non-payroll</p>
+          <p className="mt-1 text-sm text-led-slate">Payroll + job + QB non-payroll</p>
         </div>
       </div>
 
       {error ? (
-        <div className="mt-4 rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
+        <div className="mt-4 rounded-[6px] border border-led-unfavorable/40 bg-led-unfavorable/5 p-4 text-sm text-led-unfavorable">
           <p className="font-semibold">Couldn&rsquo;t load cash flow</p>
           <p className="mt-1 break-words">{error}</p>
         </div>

@@ -12,11 +12,11 @@ export type Lead = {
 function tierStyles(tier: Lead["tier"]) {
   switch (tier) {
     case "HOT":
-      return "bg-red-500/20 text-red-300 border-red-500/30";
+      return "bg-led-unfavorable/10 text-led-unfavorable border-led-unfavorable/30";
     case "WARM":
-      return "bg-amber-500/20 text-amber-300 border-amber-500/30";
+      return "bg-led-attention/10 text-led-attention border-led-attention/30";
     default:
-      return "bg-surface-500/20 text-surface-300 border-surface-500/30";
+      return "bg-led-unverified/10 text-led-unverified border-led-unverified/30";
   }
 }
 
@@ -47,8 +47,8 @@ export default function LeadList({
   return (
     <div>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Booked Leads</p>
-        <h2 className="mt-2 text-xl font-semibold text-white">Control Center</h2>
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Booked Leads</p>
+        <h2 className="mt-2 text-xl font-semibold text-led-graphite">Control Center</h2>
       </div>
 
       <div className="space-y-3">
@@ -61,21 +61,21 @@ export default function LeadList({
               type="button"
               onClick={() => onSelect(lead.companyId)}
               className={[
-                "w-full rounded-2xl border p-4 text-left transition hover:border-surface-600 hover:bg-surface-900",
+                "w-full rounded-[6px] border p-4 text-left transition hover:border-led-capital hover:bg-led-ivory",
                 isSelected
-                  ? "border-brand-500/40 bg-brand-500/10"
-                  : "border-surface-800 bg-surface-950/70",
+                  ? "border-led-capital/40 bg-led-capital/10"
+                  : "border-led-line bg-led-white",
               ].join(" ")}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-white">{lead.company}</h3>
-                  <p className="text-sm text-surface-400">{lead.revenue}</p>
-                  <p className="text-sm text-surface-300">{lead.techs} techs</p>
+                  <h3 className="font-semibold text-led-graphite">{lead.company}</h3>
+                  <p className="text-sm text-led-slate">{lead.revenue}</p>
+                  <p className="text-sm text-led-slate">{lead.techs} techs</p>
                 </div>
 
                 <span
-                  className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${tierStyles(
+                  className={`rounded-[4px] border px-2.5 py-1 text-xs font-semibold ${tierStyles(
                     lead.tier
                   )}`}
                 >
@@ -83,15 +83,15 @@ export default function LeadList({
                 </span>
               </div>
 
-              <div className="mt-3 h-2 w-full rounded-full bg-surface-800">
+              <div className="mt-3 h-2 w-full rounded-full bg-led-line">
                 <div
-                  className={`h-2 rounded-full bg-gradient-to-r from-brand-400 to-brand-500 ${scoreFillClass(
+                  className={`h-2 rounded-full bg-led-capital ${scoreFillClass(
                     lead.score
                   )}`}
                 />
               </div>
 
-              <p className="mt-2 text-xs text-surface-500">Close probability {lead.score}%</p>
+              <p className="mt-2 text-xs text-led-unverified">Close probability {lead.score}%</p>
             </button>
           );
         })}

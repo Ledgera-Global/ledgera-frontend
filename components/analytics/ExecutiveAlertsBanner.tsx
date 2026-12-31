@@ -23,26 +23,49 @@ const FALLBACK: ExecutiveAlertsResponse = { alerts: [], generatedAt: new Date().
 
 function severityBorder(severity: AlertSeverity): string {
   switch (severity) {
-    case "critical": return "border-l-red-500/60";
-    case "high": return "border-l-amber-500/60";
-    case "positive": return "border-l-emerald-500/60";
+    case "critical": return "border-l-led-unfavorable";
+    case "high": return "border-l-led-attention";
+    case "positive": return "border-l-led-favorable";
   }
 }
 
 function severityBg(severity: AlertSeverity): string {
   switch (severity) {
-    case "critical": return "bg-red-500/5";
-    case "high": return "bg-amber-500/5";
-    case "positive": return "bg-emerald-500/5";
+    case "critical": return "bg-led-unfavorable/5";
+    case "high": return "bg-led-attention/5";
+    case "positive": return "bg-led-favorable/5";
   }
 }
 
 function severityMetricColor(severity: AlertSeverity): string {
   switch (severity) {
-    case "critical": return "text-red-300";
-    case "high": return "text-amber-300";
-    case "positive": return "text-emerald-300";
+    case "critical": return "text-led-unfavorable";
+    case "high": return "text-led-attention";
+    case "positive": return "text-led-favorable";
   }
+}
+
+function SeverityIcon({ severity }: { severity: AlertSeverity }) {
+  const color = severityMetricColor(severity);
+  if (severity === "positive") {
+    return (
+      <svg className={`h-5 w-5 shrink-0 ${color}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    );
+  }
+  if (severity === "critical") {
+    return (
+      <svg className={`h-5 w-5 shrink-0 ${color}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${color}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  );
 }
 
 type ExecutiveAlertsBannerProps = { companyId: string };
@@ -68,10 +91,10 @@ export default function ExecutiveAlertsBanner({ companyId }: ExecutiveAlertsBann
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-white/5 bg-surface-950/60 p-4">
+      <div className="rounded-[6px] border border-led-line bg-led-white p-4">
         <div className="flex gap-3 overflow-x-auto pb-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 w-72 shrink-0 animate-pulse rounded-xl bg-surface-800" />
+            <div key={i} className="h-24 w-72 shrink-0 animate-pulse rounded-[6px] bg-led-line" />
           ))}
         </div>
       </div>
@@ -81,37 +104,35 @@ export default function ExecutiveAlertsBanner({ companyId }: ExecutiveAlertsBann
   if (data.alerts.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-white/5 bg-surface-950/60 p-4 shadow-xl shadow-black/20">
+    <div className="rounded-[6px] border border-led-line bg-led-white p-4">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-white">Executive Alerts</h3>
-          <span className="rounded-full bg-brand-400/10 px-2 py-0.5 text-[10px] font-medium text-brand-200">
+          <h3 className="text-sm font-semibold text-led-graphite">Executive Alerts</h3>
+          <span className="rounded-[4px] border border-led-forest/20 bg-led-forest/10 px-2 py-0.5 text-[10px] font-medium text-led-forest">
             AI-powered
           </span>
         </div>
-        <span className="text-[10px] text-surface-500">
+        <span className="text-[10px] text-led-unverified">
           Updated {new Date(data.generatedAt).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
         </span>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-surface-700">
+      <div className="scrollbar-thin flex gap-3 overflow-x-auto pb-2">
         {data.alerts.map((alert) => (
           <div
             key={alert.type}
-            className={`shrink-0 w-80 rounded-xl border border-white/5 ${severityBg(alert.severity)} ${severityBorder(alert.severity)} border-l-4 p-4`}
+            className={`w-80 shrink-0 rounded-[6px] border border-led-line ${severityBg(alert.severity)} ${severityBorder(alert.severity)} border-l-4 p-4`}
           >
-            <div className="flex items-start justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-lg">{alert.emoji}</span>
-                <span className="text-sm font-semibold text-white truncate">{alert.title}</span>
-              </div>
+            <div className="mb-2 flex min-w-0 items-center gap-2">
+              <SeverityIcon severity={alert.severity} />
+              <span className="truncate text-sm font-semibold text-led-graphite">{alert.title}</span>
             </div>
-            <p className="text-xs text-surface-300 leading-relaxed mb-3 line-clamp-2">{alert.detail}</p>
+            <p className="mb-3 line-clamp-2 text-xs leading-relaxed text-led-slate">{alert.detail}</p>
             <div className="flex items-center justify-between">
-              <span className={`text-sm font-bold ${severityMetricColor(alert.severity)}`}>
+              <span className={`text-sm font-bold tabular-nums ${severityMetricColor(alert.severity)}`}>
                 {alert.metric}
               </span>
-              <span className="text-[10px] text-surface-500">{alert.metricLabel}</span>
+              <span className="text-[10px] text-led-unverified">{alert.metricLabel}</span>
             </div>
           </div>
         ))}

@@ -57,10 +57,10 @@ export default function CashRunwayCard({ companyId }: Props) {
   const rl = d.payrollRisk.toLowerCase();
   const riskColor =
     rl === "low"
-      ? "bg-emerald-400/20 text-emerald-400"
+      ? "bg-led-favorable/10 text-led-favorable"
       : rl === "medium"
-      ? "bg-amber-400/20 text-amber-400"
-      : "bg-red-400/20 text-red-400";
+      ? "bg-led-attention/10 text-led-attention"
+      : "bg-led-unfavorable/10 text-led-unfavorable";
 
   const riskLabel =
     rl === "low"
@@ -71,76 +71,76 @@ export default function CashRunwayCard({ companyId }: Props) {
 
   const runwayColor =
     d.monthsOfRunway >= 12
-      ? "text-emerald-400"
+      ? "text-led-favorable"
       : d.monthsOfRunway >= 6
-      ? "text-amber-400"
-      : "text-red-400";
+      ? "text-led-attention"
+      : "text-led-unfavorable";
 
   const runwayBarWidth = Math.min((d.monthsOfRunway / 24) * 100, 100);
   const runwayBarColor =
     d.monthsOfRunway >= 12
-      ? "bg-emerald-400"
+      ? "bg-led-favorable"
       : d.monthsOfRunway >= 6
-      ? "bg-amber-400"
-      : "bg-red-400";
+      ? "bg-led-attention"
+      : "bg-led-unfavorable";
 
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">
           Cash Runway
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-white">
+        <h2 className="mt-2 text-2xl font-semibold text-led-graphite">
           Cash Runway
         </h2>
       </div>
 
-      <div className="rounded-[2rem] border border-white/5 bg-surface-950/60 p-6 shadow-xl shadow-black/20">
+      <div className="rounded-[6px] border border-led-line bg-led-white p-6">
         {loading ? (
           <div className="space-y-4 animate-pulse">
-            <div className="h-6 w-3/4 rounded bg-surface-800" />
-            <div className="h-4 w-full rounded bg-surface-800" />
-            <div className="h-10 w-full rounded bg-surface-800" />
+            <div className="h-6 w-3/4 rounded bg-led-line" />
+            <div className="h-4 w-full rounded bg-led-line" />
+            <div className="h-10 w-full rounded bg-led-line" />
           </div>
         ) : (
           <div className="space-y-5">
             {/* Cash on Hand */}
-            <div className="rounded-2xl border border-white/5 bg-surface-900/40 p-4">
-              <p className="text-xs uppercase tracking-wider text-surface-400">
+            <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+              <p className="text-xs uppercase tracking-wider text-led-slate">
                 Cash on Hand
               </p>
-              <p className="mt-1 text-2xl font-bold text-white">
+              <p className="mt-1 text-2xl font-bold tabular-nums text-led-graphite">
                 {fmt(d.cashOnHand)}
               </p>
             </div>
 
             {/* Monthly Burn / Net Cash Flow */}
-            <div className="rounded-2xl border border-white/5 bg-surface-900/40 p-4">
-              <p className="text-xs uppercase tracking-wider text-surface-400">
+            <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+              <p className="text-xs uppercase tracking-wider text-led-slate">
                 Monthly Burn
               </p>
-              <p className="mt-1 text-2xl font-bold text-red-300">
+              <p className="mt-1 text-2xl font-bold tabular-nums text-led-unfavorable">
                 {fmt(Math.abs(d.netBurnRate))}
               </p>
             </div>
 
             {/* Months of Runway */}
-            <div className="rounded-2xl border border-white/5 bg-surface-900/40 p-4">
+            <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs uppercase tracking-wider text-surface-400">
+                <p className="text-xs uppercase tracking-wider text-led-slate">
                   Months of Runway
                 </p>
-                <p className={`text-2xl font-bold ${runwayColor}`}>
+                <p className={`text-2xl font-bold tabular-nums ${runwayColor}`}>
                   {d.monthsOfRunway}
                 </p>
               </div>
-              <div className="mt-3 h-2 w-full rounded-full bg-surface-800">
+              <div className="mt-3 h-2 w-full rounded-full bg-led-line">
                 <div
                   className={`h-2 rounded-full ${runwayBarColor}`}
                   style={{ width: `${runwayBarWidth}%` }}
                 />
               </div>
-              <p className="mt-1 text-xs text-surface-500">
+              <p className="mt-1 text-xs text-led-slate">
                 {d.monthsOfRunway >= 12
                   ? "Healthy runway"
                   : d.monthsOfRunway >= 6
@@ -150,18 +150,18 @@ export default function CashRunwayCard({ companyId }: Props) {
             </div>
 
             {/* Payroll Risk Indicator */}
-            <div className="rounded-2xl border border-white/5 bg-surface-900/40 p-4">
-              <p className="text-xs uppercase tracking-wider text-surface-400">
+            <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+              <p className="text-xs uppercase tracking-wider text-led-slate">
                 Payroll Risk
               </p>
               <div className="mt-2 flex items-center gap-3">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${riskColor}`}
+                  className={`inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-semibold ${riskColor}`}
                 >
                   <span className="h-2 w-2 rounded-full bg-current" />
                   {riskLabel}
                 </span>
-                <p className="text-xs text-surface-400">
+                <p className="text-xs text-led-slate">
                   {rl === "low"
                     ? "Payroll is well-covered by current cash position"
                     : rl === "medium"

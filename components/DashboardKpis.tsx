@@ -48,33 +48,33 @@ export default function DashboardKpis({ companyId }: DashboardKpisProps) {
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Dashboard</p>
-        <h2 className="mt-2 text-2xl font-semibold text-white">Your Money-Maker</h2>
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Dashboard</p>
+        <h2 className="mt-2 text-2xl font-semibold text-led-graphite">Your Money-Maker</h2>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-5 shadow-xl shadow-black/20">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Total Revenue</p>
-          <p className="mt-2 text-2xl font-semibold text-white">{loading || !data ? "N/A" : formatMoney(data.totalRevenue)}</p>
+        <div className="rounded-[6px] border border-led-line bg-led-white p-5">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Total Revenue</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-led-graphite">{loading || !data ? "N/A" : formatMoney(data.totalRevenue)}</p>
         </div>
-        <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-5 shadow-xl shadow-black/20">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Total Profit</p>
-          <p className={`mt-2 text-2xl font-semibold ${!data ? "text-surface-100" : data.totalProfit < 0 ? "text-red-300" : "text-emerald-300"}`}>
+        <div className="rounded-[6px] border border-led-line bg-led-white p-5">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Total Profit</p>
+          <p className={`mt-2 text-2xl font-semibold tabular-nums ${!data ? "text-led-graphite" : data.totalProfit < 0 ? "text-led-unfavorable" : "text-led-favorable"}`}>
             {loading || !data ? "N/A" : formatMoney(data.totalProfit)}
           </p>
         </div>
-        <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-5 shadow-xl shadow-black/20">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Avg Margin</p>
-          <p className={`mt-2 text-2xl font-semibold ${!data ? "text-surface-100" : marginIsGood ? "text-emerald-300" : "text-amber-200"}`}>
+        <div className="rounded-[6px] border border-led-line bg-led-white p-5">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Avg Margin</p>
+          <p className={`mt-2 text-2xl font-semibold tabular-nums ${!data ? "text-led-graphite" : marginIsGood ? "text-led-favorable" : "text-led-attention"}`}>
             {loading || !data ? "N/A" : formatPct(data.avgMarginPct)}
           </p>
         </div>
-        <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-5 shadow-xl shadow-black/20">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Money Leaked This Week</p>
-          <p className="mt-2 text-2xl font-semibold text-red-200">{loading || !data ? "N/A" : formatMoney(data.moneyLeakedThisWeek)}</p>
-          <p className="mt-1 text-sm text-surface-400">Estimated from low-profit job patterns.</p>
+        <div className="rounded-[6px] border border-led-line bg-led-white p-5">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Money Leaked This Week</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-led-unfavorable">{loading || !data ? "N/A" : formatMoney(data.moneyLeakedThisWeek)}</p>
+          <p className="mt-1 text-sm text-led-slate">Estimated from low-profit job patterns.</p>
         </div>
       </div>
-      {error ? <div className="mt-4 rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">{error}</div> : null}
+      {error ? <div className="mt-4 rounded-[6px] border border-led-unfavorable/30 bg-led-unfavorable/5 p-4 text-sm text-led-unfavorable">{error}</div> : null}
     </section>
   );
 }

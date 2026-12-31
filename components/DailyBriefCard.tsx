@@ -128,55 +128,55 @@ export default function DailyBriefCard({ companyId }: DailyBriefCardProps) {
 
   const payrollRiskColor =
     d.financialHealth.payrollRisk === "low"
-      ? "text-emerald-400"
+      ? "text-led-favorable"
       : d.financialHealth.payrollRisk === "medium"
-      ? "text-amber-400"
-      : "text-red-400";
+      ? "text-led-attention"
+      : "text-led-unfavorable";
 
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">
           AI Daily Brief
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-white">
+        <h2 className="mt-2 text-2xl font-semibold text-led-graphite">
           AI Daily Brief
         </h2>
       </div>
 
-      <div className="rounded-[2rem] border border-white/5 bg-surface-950/60 p-6 shadow-xl shadow-black/20">
+      <div className="rounded-[6px] border border-led-line bg-led-white p-6">
         {loading ? (
           <div className="space-y-4 animate-pulse">
-            <div className="h-6 w-3/4 rounded bg-surface-800" />
-            <div className="h-4 w-full rounded bg-surface-800" />
-            <div className="h-20 w-full rounded bg-surface-800" />
+            <div className="h-6 w-3/4 rounded bg-led-line" />
+            <div className="h-4 w-full rounded bg-led-line" />
+            <div className="h-20 w-full rounded bg-led-line" />
           </div>
         ) : (
           <>
             {/* Financial Health */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400 mb-3">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
                 Financial Health
               </h3>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Gross Margin</p>
-                  <p className="mt-1 text-base font-semibold text-emerald-400">{pct(d.financialHealth.grossMarginToday)}</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Gross Margin</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-favorable">{pct(d.financialHealth.grossMarginToday)}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">EBITDA Today</p>
-                  <p className="mt-1 text-base font-semibold text-white">{fmt(d.financialHealth.ebitdaToday)}</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">EBITDA Today</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-graphite">{fmt(d.financialHealth.ebitdaToday)}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Revenue Pace</p>
-                  <p className="mt-1 text-base font-semibold text-white">{fmt(d.financialHealth.revenuePace)}</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Revenue Pace</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-graphite">{fmt(d.financialHealth.revenuePace)}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Cash Runway</p>
-                  <p className="mt-1 text-base font-semibold text-white">{d.financialHealth.cashRunway} mo</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Cash Runway</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-graphite">{d.financialHealth.cashRunway} mo</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Payroll Risk</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Payroll Risk</p>
                   <p className={`mt-1 text-base font-semibold ${payrollRiskColor}`}>
                     {d.financialHealth.payrollRisk.charAt(0).toUpperCase() + d.financialHealth.payrollRisk.slice(1)}
                   </p>
@@ -186,48 +186,48 @@ export default function DailyBriefCard({ companyId }: DailyBriefCardProps) {
 
             {/* Operational Intelligence */}
             <div className="mt-6">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400 mb-3">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
                 Operational Intelligence
               </h3>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Tech Profitability</p>
-                  <p className="mt-1 text-base font-semibold text-white">{d.operationalIntelligence.technicianProfitability}%</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Tech Profitability</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-graphite">{d.operationalIntelligence.technicianProfitability}%</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Branch Rankings</p>
-                  <p className="mt-1 text-base font-semibold text-brand-400">#{d.operationalIntelligence.branchRankings}</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Branch Rankings</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-forest">#{d.operationalIntelligence.branchRankings}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Callback Cost</p>
-                  <p className="mt-1 text-base font-semibold text-red-400">{fmt(d.operationalIntelligence.callbackCost)}</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Callback Cost</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-unfavorable">{fmt(d.operationalIntelligence.callbackCost)}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Membership Health</p>
-                  <p className="mt-1 text-base font-semibold text-emerald-400">{d.operationalIntelligence.membershipHealth}%</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Membership Health</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-favorable">{d.operationalIntelligence.membershipHealth}%</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-surface-900/40 p-3 text-center">
-                  <p className="text-xs text-surface-400">Truck Utilization</p>
-                  <p className="mt-1 text-base font-semibold text-white">{d.operationalIntelligence.truckUtilization}%</p>
+                <div className="rounded-[6px] border border-led-line bg-led-ivory p-3 text-center">
+                  <p className="text-xs text-led-slate">Truck Utilization</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums text-led-graphite">{d.operationalIntelligence.truckUtilization}%</p>
                 </div>
               </div>
             </div>
 
             {/* AI Alerts */}
             <div className="mt-6">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400 mb-3">
+              <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
                 AI Alerts
               </h3>
               <div className="space-y-2">
                 {d.aiAlerts.map((alert, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-3 rounded-xl border border-amber-500/10 bg-amber-500/5 px-4 py-3"
+                    className="flex items-start gap-3 rounded-[6px] border border-led-attention/20 bg-led-attention/5 px-4 py-3"
                   >
-                    <svg className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="mt-0.5 h-4 w-4 shrink-0 text-led-attention" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                       <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-sm text-surface-200">{alert}</p>
+                    <p className="text-sm text-led-graphite">{alert}</p>
                   </div>
                 ))}
               </div>

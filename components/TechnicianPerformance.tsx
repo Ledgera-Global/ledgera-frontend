@@ -49,15 +49,15 @@ export default function TechnicianPerformance({ companyId }: Props) {
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Technician Performance</p>
-        <h3 className="mt-2 text-xl font-semibold text-white">Revenue & Profit per Tech</h3>
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Technician Performance</p>
+        <h3 className="mt-2 text-xl font-semibold text-led-graphite">Revenue & Profit per Tech</h3>
       </div>
-      {error ? <div className="rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">{error}</div> : null}
-      <div className="overflow-hidden rounded-3xl border border-surface-800 bg-surface-900/40">
+      {error ? <div className="rounded-[6px] border border-led-unfavorable/40 bg-led-unfavorable/5 p-4 text-sm text-led-unfavorable">{error}</div> : null}
+      <div className="overflow-hidden rounded-[6px] border border-led-line bg-led-white">
         <div className="max-h-[420px] overflow-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 bg-surface-950/70">
-              <tr className="text-xs uppercase tracking-[0.18em] text-surface-300">
+            <thead className="sticky top-0 bg-led-ivory">
+              <tr className="text-xs uppercase tracking-[0.09em] text-led-slate">
                 <th className="px-4 py-3">Technician</th>
                 <th className="px-4 py-3 text-right">Revenue/Tech</th>
                 <th className="px-4 py-3 text-right">Profit/Tech</th>
@@ -65,31 +65,31 @@ export default function TechnicianPerformance({ companyId }: Props) {
                 <th className="px-4 py-3 text-right">Jobs/day</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-surface-800">
+            <tbody className="divide-y divide-led-line">
               {loading ? (
                 Array.from({ length: 6 }).map((_, i) => (
                   <tr key={`sk-${i}`}>
-                    <td className="px-4 py-3"><div className="h-3 w-28 animate-pulse rounded bg-surface-700" /></td>
-                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-24 animate-pulse rounded bg-surface-700" /></td>
-                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-24 animate-pulse rounded bg-surface-700" /></td>
-                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-16 animate-pulse rounded bg-surface-700" /></td>
-                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-16 animate-pulse rounded bg-surface-700" /></td>
+                    <td className="px-4 py-3"><div className="h-3 w-28 animate-pulse rounded bg-led-line" /></td>
+                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-24 animate-pulse rounded bg-led-line" /></td>
+                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-24 animate-pulse rounded bg-led-line" /></td>
+                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-16 animate-pulse rounded bg-led-line" /></td>
+                    <td className="px-4 py-3 text-right"><div className="ml-auto h-3 w-16 animate-pulse rounded bg-led-line" /></td>
                   </tr>
                 ))
               ) : visible.length === 0 ? (
-                <tr><td className="px-4 py-6 text-center text-sm text-surface-400" colSpan={5}>No technician data found for this company.</td></tr>
+                <tr><td className="px-4 py-6 text-center text-sm text-led-slate" colSpan={5}>No technician data found for this company.</td></tr>
               ) : (
                 visible.map((t) => {
                   const name = t.technicianName ?? t.technicianId;
                   return (
                     <tr key={t.technicianId}>
-                      <td className="px-4 py-3 text-surface-200 font-medium">{name}</td>
-                      <td className="px-4 py-3 text-right text-surface-100">{formatMoney(t.revenue)}</td>
+                      <td className="px-4 py-3 font-medium text-led-graphite">{name}</td>
+                      <td className="px-4 py-3 text-right tabular-nums text-led-graphite">{formatMoney(t.revenue)}</td>
                       <td className="px-4 py-3 text-right">
-                        <span className={`font-semibold ${t.profit >= 0 ? "text-emerald-300" : "text-red-300"}`}>{formatMoney(t.profit)}</span>
+                        <span className={`font-semibold tabular-nums ${t.profit >= 0 ? "text-led-favorable" : "text-led-unfavorable"}`}>{formatMoney(t.profit)}</span>
                       </td>
-                      <td className="px-4 py-3 text-right text-surface-200">{formatPct(t.marginPct)}</td>
-                      <td className="px-4 py-3 text-right text-surface-200">{formatJobsPerDay(t.jobsCount, windowDays)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums text-led-graphite">{formatPct(t.marginPct)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums text-led-graphite">{formatJobsPerDay(t.jobsCount, windowDays)}</td>
                     </tr>
                   );
                 })

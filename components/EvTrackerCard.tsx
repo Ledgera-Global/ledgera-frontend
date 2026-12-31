@@ -66,35 +66,35 @@ export default function EvTrackerCard({ companyId }: EvTrackerCardProps) {
   const valueCreated = today.enterpriseValue - ago12m.enterpriseValue;
 
   return (
-    <div className="rounded-[2rem] border border-white/5 bg-surface-950/60 p-6 shadow-xl shadow-black/20">
+    <div className="rounded-[6px] border border-led-line bg-led-white p-6">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-white">Enterprise Value Tracker</h3>
+        <h3 className="text-lg font-semibold text-led-graphite">Enterprise Value Tracker</h3>
       </div>
       {loading ? (
         <div className="space-y-4 animate-pulse">
-          <div className="h-6 w-3/4 rounded bg-surface-800" />
-          <div className="h-4 w-full rounded bg-surface-800" />
-          <div className="h-10 w-full rounded bg-surface-800" />
+          <div className="h-6 w-3/4 rounded bg-led-line" />
+          <div className="h-4 w-full rounded bg-led-line" />
+          <div className="h-10 w-full rounded bg-led-line" />
         </div>
       ) : (
         <>
           {/* Three-number primary display */}
-          <div className="flex items-center justify-center gap-3 rounded-2xl border border-white/5 bg-surface-900/60 p-4 text-sm">
-            <span className="font-semibold text-white">EBITDA {fmt(d.ebitda)}</span>
-            <span className="text-surface-500">×</span>
-            <span className="font-semibold text-brand-400">Multiple {d.multiple.toFixed(1)}x</span>
-            <span className="text-surface-500">=</span>
-            <span className="font-semibold text-emerald-400">EV {fmt(today.enterpriseValue)}</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-[6px] border border-led-line bg-led-ivory p-4 text-sm">
+            <span className="font-semibold tabular-nums text-led-graphite">EBITDA {fmt(d.ebitda)}</span>
+            <span className="text-led-slate">×</span>
+            <span className="font-semibold tabular-nums text-led-forest">Multiple {d.multiple.toFixed(1)}x</span>
+            <span className="text-led-slate">=</span>
+            <span className="font-semibold tabular-nums text-led-favorable">EV {fmt(today.enterpriseValue)}</span>
           </div>
 
           {/* Trend comparison */}
-          <div className="mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-white/5 bg-surface-900/50 p-3">
+          <div className="mt-4 grid grid-cols-3 gap-3 rounded-[6px] border border-led-line bg-led-ivory p-3">
             {d.trend.map((t) => (
               <div key={t.periodLabel} className="text-center">
-                <p className="text-xs uppercase tracking-wider text-surface-400">
+                <p className="text-xs uppercase tracking-wider text-led-slate">
                   {t.periodLabel === "Today" ? "Today" : t.periodLabel}
                 </p>
-                <p className={`mt-1 text-base font-bold ${t.periodLabel === "Today" ? "text-white" : "text-surface-300"}`}>
+                <p className={`mt-1 text-base font-bold tabular-nums ${t.periodLabel === "Today" ? "text-led-graphite" : "text-led-slate"}`}>
                   {fmt(t.enterpriseValue)}
                 </p>
               </div>
@@ -102,29 +102,29 @@ export default function EvTrackerCard({ companyId }: EvTrackerCardProps) {
           </div>
 
           {/* Value Created */}
-          <div className="mt-4 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-center">
-            <p className="text-xs uppercase tracking-wider text-surface-400">Value Created</p>
-            <p className="mt-1 text-xl font-bold text-emerald-400">
-              +{fmt(valueCreated)} <span className="text-sm font-normal text-surface-400">over 12 months</span>
+          <div className="mt-4 rounded-[6px] border border-led-favorable/20 bg-led-favorable/5 p-4 text-center">
+            <p className="text-xs uppercase tracking-wider text-led-slate">Value Created</p>
+            <p className="mt-1 text-xl font-bold tabular-nums text-led-favorable">
+              +{fmt(valueCreated)} <span className="text-sm font-normal text-led-slate">over 12 months</span>
             </p>
           </div>
 
           {/* Driver breakdown */}
           <div className="mt-4">
-            <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400 mb-3">
+            <h4 className="mb-3 text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
               What drove the increase
             </h4>
             <div className="space-y-2">
               {d.drivers.map((driver) => (
                 <div
                   key={driver.label}
-                  className="flex items-center justify-between rounded-xl bg-surface-900/30 px-4 py-2.5"
+                  className="flex items-center justify-between rounded-[6px] border border-led-line bg-led-ivory px-4 py-2.5"
                 >
                   <div>
-                    <p className="text-sm text-surface-300">{driver.label}</p>
-                    <p className="text-xs text-surface-500">{driver.change}</p>
+                    <p className="text-sm text-led-graphite">{driver.label}</p>
+                    <p className="text-xs text-led-slate">{driver.change}</p>
                   </div>
-                  <span className="text-sm font-semibold text-emerald-400">+{fmt(driver.impact)}</span>
+                  <span className="text-sm font-semibold tabular-nums text-led-favorable">+{fmt(driver.impact)}</span>
                 </div>
               ))}
             </div>

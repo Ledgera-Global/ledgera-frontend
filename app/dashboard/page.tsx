@@ -28,14 +28,14 @@ export default function Dashboard() {
   return (
     <AuthGuard>
       <OnboardingGuard>
-        <div className="flex min-h-screen flex-col bg-surface-950 text-surface-100">
+        <div className="flex min-h-screen flex-col bg-led-ivory text-led-graphite">
           <AppHeader currentHref="/dashboard" />
 
           {/* Slim utility bar: location switcher + company badge */}
-          <div className="fixed top-16 left-0 right-0 z-40 border-b border-white/5 bg-surface-950/80 backdrop-blur-xl">
+          <div className="fixed top-16 left-0 right-0 z-40 border-b border-led-line bg-led-white">
             <div className="mx-auto flex max-w-7xl items-center justify-end gap-4 px-6 py-2 lg:px-10">
               <LocationSwitcher companyId={companyId} />
-              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">{user ? companyName : "Demo mode"}</span>
+              <span className="rounded-[4px] border border-led-capital/25 bg-led-capital/10 px-3 py-1 text-xs font-medium text-led-forest">{user ? companyName : "Demo mode"}</span>
             </div>
           </div>
 
@@ -51,8 +51,8 @@ export default function Dashboard() {
                 <CashRunwayCard companyId={companyId} />
               </div>
 
-              <div className="grid min-h-screen grid-cols-1 gap-6 lg:grid-cols-4">
-                <aside className="border-b border-white/5 bg-surface-900/50 p-4 lg:col-span-1 lg:border-b-0 lg:border-r lg:border-white/5 lg:rounded-3xl">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
+                <aside className="border-b border-led-line bg-led-white p-4 lg:col-span-1 lg:rounded-[8px] lg:border lg:border-led-line">
                   <LeadList />
                 </aside>
 
@@ -64,7 +64,7 @@ export default function Dashboard() {
                   <TechnicianPerformance companyId={companyId} />
                 </main>
 
-                <aside className="border-t border-white/5 bg-surface-900/50 p-4 lg:col-span-1 lg:border-t-0 lg:border-l lg:border-white/5 lg:rounded-3xl">
+                <aside className="border-t border-led-line bg-led-white p-4 lg:col-span-1 lg:rounded-[8px] lg:border lg:border-led-line">
                   <ActionPanel />
                 </aside>
               </div>
@@ -82,7 +82,7 @@ export default function Dashboard() {
               <div className="mt-6">
                 <BranchRankingsCard companyId={companyId} />
               </div>
-              <div className="mt-6 rounded-3xl border border-white/5 bg-surface-900/60 px-4 py-3">
+              <div className="mt-6 rounded-[6px] border border-led-line bg-led-white px-4 py-3">
                 <PipelineBar />
               </div>
             </div>

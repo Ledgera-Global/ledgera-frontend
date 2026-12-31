@@ -14,39 +14,39 @@ export default function ActionPanel({ lead }: ActionPanelProps) {
   return (
     <section>
       <div className="mb-4">
-        <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Sales Control</p>
-        <h2 className="mt-2 text-2xl font-semibold text-white">Live Call Assist</h2>
+        <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Sales Control</p>
+        <h2 className="mt-2 text-2xl font-semibold text-led-graphite">Live Call Assist</h2>
       </div>
 
-      <div className="space-y-4 rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
+      <div className="space-y-4 rounded-[6px] border border-led-line bg-led-white p-6">
         <a
           href={zoomLink}
-          className="block rounded-2xl bg-brand-500 px-4 py-3 text-center font-semibold text-surface-950 transition hover:bg-brand-400"
+          className="block rounded-[4px] bg-led-capital px-4 py-3 text-center font-semibold text-led-white transition hover:bg-led-forest"
         >
           Join Zoom
         </a>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400">
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
             Suggested Move
           </h3>
-          <p className="mt-3 text-sm leading-6 text-surface-200">
+          <p className="mt-3 text-sm leading-6 text-led-graphite">
             Ask about AR delays and unpaid invoices.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400">
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
             Close Probability
           </h3>
-          <p className="mt-3 text-3xl font-semibold text-white">{score}%</p>
+          <p className="mt-3 text-3xl font-semibold tabular-nums text-led-graphite">{score}%</p>
         </div>
 
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-surface-400">
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.09em] text-led-slate">
             Objection Response
           </h3>
-          <p className="mt-3 text-sm leading-6 text-surface-200">
+          <p className="mt-3 text-sm leading-6 text-led-graphite">
             We can quantify the leak first, then show the owner the ROI of fixing it.
           </p>
         </div>

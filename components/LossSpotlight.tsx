@@ -114,69 +114,69 @@ export default function LossSpotlight({
   }, [triggered, countdownSeconds]);
 
   if (loading) return (
-    <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
-      <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Contractor Spotlight</p>
-      <p className="mt-2 text-sm text-surface-300">Analyzing loss signals&hellip;</p>
+    <div className="rounded-[6px] border border-led-line bg-led-white p-6">
+      <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Contractor Spotlight</p>
+      <p className="mt-2 text-sm text-led-slate">Analyzing loss signals&hellip;</p>
     </div>
   );
 
   if (error) return (
-    <div className="rounded-3xl border border-red-500/40 bg-red-500/10 p-6 shadow-xl shadow-black/20">
-      <p className="text-xs uppercase tracking-[0.24em] text-red-200">Contractor Spotlight</p>
-      <p className="mt-2 text-sm text-red-200">{error}</p>
+    <div className="rounded-[6px] border border-led-unfavorable/40 bg-led-unfavorable/5 p-6">
+      <p className="text-xs uppercase tracking-[0.09em] text-led-unfavorable">Contractor Spotlight</p>
+      <p className="mt-2 text-sm text-led-unfavorable">{error}</p>
     </div>
   );
 
   if (!isLossOverThreshold) return (
-    <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
-      <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Contractor Spotlight</p>
-      <h3 className="mt-2 text-lg font-semibold text-white">No &ge; {formatMoney(lossThresholdDollars)} loss detected</h3>
-      <p className="mt-2 text-sm text-surface-400">Net cash flow: {cashFlow ? formatMoney(cashFlow.realCashFlow) : "N/A"}</p>
+    <div className="rounded-[6px] border border-led-line bg-led-white p-6">
+      <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Contractor Spotlight</p>
+      <h3 className="mt-2 text-lg font-semibold text-led-graphite">No &ge; {formatMoney(lossThresholdDollars)} loss detected</h3>
+      <p className="mt-2 text-sm text-led-slate">Net cash flow: {cashFlow ? formatMoney(cashFlow.realCashFlow) : "N/A"}</p>
     </div>
   );
 
   const showDetail = triggered && secondsLeft === 0;
 
   return (
-    <div className="rounded-3xl border border-surface-800 bg-surface-900/70 p-6 shadow-xl shadow-black/20">
+    <div className="rounded-[6px] border border-led-line bg-led-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-surface-400">Contractor Spotlight</p>
-          <h3 className="mt-2 text-lg font-semibold text-white">{companyLabel ?? "Selected Company"} is losing {formatMoney(netLossDollars)}+</h3>
-          <p className="mt-1 text-sm text-surface-400">Detected loss signals from cash-flow + leakage model.</p>
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Contractor Spotlight</p>
+          <h3 className="mt-2 text-lg font-semibold text-led-graphite">{companyLabel ?? "Selected Company"} is losing {formatMoney(netLossDollars)}+</h3>
+          <p className="mt-1 text-sm text-led-slate">Detected loss signals from cash-flow + leakage model.</p>
         </div>
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 px-4 py-2">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Countdown</p>
-          <p className="mt-1 text-2xl font-semibold text-red-200">{showDetail ? "Now" : `${secondsLeft}s`}</p>
+        <div className="rounded-[6px] border border-led-line bg-led-ivory px-4 py-2">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Countdown</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-led-unfavorable">{showDetail ? "Now" : `${secondsLeft}s`}</p>
         </div>
       </div>
       <div className="mt-6 grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Uncollected revenue</p>
-          <p className="mt-2 text-xl font-semibold text-white">{leakage ? formatMoney(leakage.breakdown.uncollectedRevenue) : "N/A"}</p>
-          <p className="mt-1 text-sm text-surface-400">{showDetail ? "Collections lag" : "Loading details&hellip;"}</p>
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Uncollected revenue</p>
+          <p className="mt-2 text-xl font-semibold tabular-nums text-led-graphite">{leakage ? formatMoney(leakage.breakdown.uncollectedRevenue) : "N/A"}</p>
+          <p className="mt-1 text-sm text-led-slate">{showDetail ? "Collections lag" : "Loading details…"}</p>
         </div>
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Underpriced services</p>
-          <p className="mt-2 text-xl font-semibold text-white">{leakage ? formatMoney(leakage.breakdown.underpricedServices) : "N/A"}</p>
-          <p className="mt-1 text-sm text-surface-400">{showDetail ? "Margin leakage" : "Loading details&hellip;"}</p>
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Underpriced services</p>
+          <p className="mt-2 text-xl font-semibold tabular-nums text-led-graphite">{leakage ? formatMoney(leakage.breakdown.underpricedServices) : "N/A"}</p>
+          <p className="mt-1 text-sm text-led-slate">{showDetail ? "Margin leakage" : "Loading details…"}</p>
         </div>
-        <div className="rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-          <p className="text-xs uppercase tracking-[0.18em] text-surface-400">Labor inefficiency</p>
-          <p className="mt-2 text-xl font-semibold text-white">{leakage ? formatMoney(leakage.breakdown.laborInefficiency) : "N/A"}</p>
-          <p className="mt-1 text-sm text-surface-400">{showDetail ? "Negative profit jobs" : "Loading details&hellip;"}</p>
+        <div className="rounded-[6px] border border-led-line bg-led-ivory p-4">
+          <p className="text-xs uppercase tracking-[0.09em] text-led-slate">Labor inefficiency</p>
+          <p className="mt-2 text-xl font-semibold tabular-nums text-led-graphite">{leakage ? formatMoney(leakage.breakdown.laborInefficiency) : "N/A"}</p>
+          <p className="mt-1 text-sm text-led-slate">{showDetail ? "Negative profit jobs" : "Loading details…"}</p>
         </div>
       </div>
-      <div className="mt-5 rounded-2xl border border-surface-800 bg-surface-950/70 p-4">
-        <p className="text-sm text-surface-300">
-          Leakage model signal: <span className="font-semibold text-surface-100">{leakage?.signal ?? "N/A"}</span>
+      <div className="mt-5 rounded-[6px] border border-led-line bg-led-ivory p-4">
+        <p className="text-sm text-led-graphite">
+          Leakage model signal: <span className="font-semibold text-led-graphite">{leakage?.signal ?? "N/A"}</span>
           {leakage ? ` (score ${leakage.score})` : ""}
         </p>
-        <div className="mt-3 h-px w-full bg-surface-800" />
-        <p className="mt-3 text-sm leading-6 text-surface-400">
+        <div className="mt-3 h-px w-full bg-led-line" />
+        <p className="mt-3 text-sm leading-6 text-led-slate">
           {showDetail
             ? "In under a minute, hand your contractor these three levers: collections, pricing, and labor efficiency - then route each lever into a recovery action."
-            : "Preparing the contractor handoff&hellip; details will appear when the countdown finishes."}
+            : "Preparing the contractor handoff… details will appear when the countdown finishes."}
         </p>
       </div>
     </div>
