@@ -34,7 +34,7 @@ export function IntelligenceDirectory({
           </span>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 gap-x-8 gap-y-6 overflow-y-auto p-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-x-8 gap-y-6 overflow-y-auto overscroll-contain p-6 sm:grid-cols-2 lg:grid-cols-3">
           {INTELLIGENCE_GROUPS.map((group) => (
             <section key={group.id} aria-label={group.label}>
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-led-forest">

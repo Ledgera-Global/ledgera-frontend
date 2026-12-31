@@ -99,6 +99,8 @@ function DesktopNav({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const intelligenceActive = isIntelligenceActive(currentHref);
 
+  useLockBodyScroll(directoryOpen);
+
   const closeDirectory = useCallback((returnFocus = false) => {
     setDirectoryOpen(false);
     if (returnFocus) triggerRef.current?.focus();
