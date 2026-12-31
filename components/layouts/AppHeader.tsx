@@ -1,25 +1,26 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { INSTITUTIONAL_LINKS } from "./InstitutionalNav";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CommandPalette, useCommandPaletteShortcut } from "./CommandPalette";
+import { IntelligenceDirectory } from "./IntelligenceDirectory";
 import { LedgeraMark } from "@/components/site/LedgeraMark";
+import { INTELLIGENCE_GROUPS } from "@/lib/navigation/intelligenceNav";
 
-// ─── App Header / Navigation ─────────────────────────────────────────
-// One shared header for every authenticated/admin page.
-//
-// Desktop (lg+): horizontal nav with the core tabs inline. The
-// "Intelligence" tab expands into a dropdown listing every institutional
-// page (Risk, Lender Readiness, Value Growth, ...).
-//
-// Mobile (<lg): hamburger opens a full-screen drawer. Every core tab is
-// an accordion group; tabs that have sub-pages reveal them beneath the
-// tab when tapped. Nothing overflows - each group is a clean vertical
-// stack, so every destination is one or two taps away.
+/**
+ * Authenticated application header.
+ *
+ * The navigation has one taxonomy and three surfaces:
+ *  - desktop: a small set of primary tabs plus a bounded Intelligence directory
+ *  - mobile: a full-height drawer with the same grouped directory
+ *  - command palette: Ctrl/Cmd-K or "/" from anywhere, search-first
+ *
+ * The Intelligence directory is width- and height-bounded, so it can never
+ * extend past the viewport regardless of how many surfaces are registered.
+ */
 
 export interface HeaderTab {
   label: string;
   href: string;
-  /** Optional child pages shown in a dropdown (desktop) / accordion (mobile). */
   children?: { label: string; href: string }[];
 }
 
@@ -29,41 +30,34 @@ export const HEADER_TABS: HeaderTab[] = [
   {
     label: "Intelligence",
     href: "/analytics",
-    children: [
-      { label: "Analytics Overview", href: "/analytics" },
-      ...INSTITUTIONAL_LINKS,
-    ],
+    children: INTELLIGENCE_GROUPS.flatMap((group) =>
+      group.links.map(({ label, href }) => ({ label, href }))
+    ),
   },
 ];
-
-const NAV_LINK_BASE =
-  "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors";
-const NAV_LINK_IDLE =
-  "text-surface-300 hover:bg-white/5 hover:text-white";
-const NAV_LINK_ACTIVE =
-  "bg-brand-500/15 text-white ring-1 ring-brand-400/30";
 
 function useLockBodyScroll(locked: boolean) {
   useEffect(() => {
     if (!locked) return;
-    const prevOverflow = document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = previousOverflow;
     };
   }, [locked]);
 }
 
-function isTabActive(tab: HeaderTab, currentHref?: string): boolean {
+function isIntelligenceActive(currentHref?: string): boolean {
   if (!currentHref) return false;
-  if (tab.href === currentHref) return true;
-  return tab.children?.some((child) => child.href === currentHref) ?? false;
+  return INTELLIGENCE_GROUPS.some((group) =>
+    group.links.some((link) => link.href === currentHref)
+  );
 }
 
 export function Chevron({ open }: { open: boolean }) {
   return (
     <svg
-      className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
+      className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`}
       viewBox="0 0 20 20"
       fill="currentColor"
       aria-hidden="true"
@@ -79,26 +73,49 @@ export function Chevron({ open }: { open: boolean }) {
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link href="/" className="flex min-h-[44px] items-center gap-2.5">
       <LedgeraMark size={28} className="shrink-0 text-led-ivory" />
-      <span className="text-lg font-semibold text-led-ivory">Ledgera Global</span>
+      <span className="text-base font-semibold tracking-tight text-led-ivory">
+        Ledgera Global
+      </span>
     </Link>
   );
 }
 
-function DesktopNav({ currentHref }: { currentHref?: string }) {
-  const [openPlugin, setOpenPlugin] = useState(false);
+const NAV_LINK_BASE =
+  "inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] px-3 text-sm font-medium transition-colors";
+const NAV_LINK_IDLE = "text-led-line hover:bg-white/5 hover:text-led-ivory";
+const NAV_LINK_ACTIVE = "bg-white/10 text-led-ivory";
+
+function DesktopNav({
+  currentHref,
+  onOpenSearch,
+}: {
+  currentHref?: string;
+  onOpenSearch: () => void;
+}) {
+  const [directoryOpen, setDirectoryOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const intelligenceActive = isIntelligenceActive(currentHref);
+
+  const closeDirectory = useCallback((returnFocus = false) => {
+    setDirectoryOpen(false);
+    if (returnFocus) triggerRef.current?.focus();
+  }, []);
 
   useEffect(() => {
-    if (!openPlugin) return;
+    if (!directoryOpen) return;
     const onPointerDown = (event: MouseEvent | TouchEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setOpenPlugin(false);
+        setDirectoryOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenPlugin(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDirectory(true);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("touchstart", onPointerDown);
@@ -108,181 +125,202 @@ function DesktopNav({ currentHref }: { currentHref?: string }) {
       document.removeEventListener("touchstart", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [openPlugin]);
+  }, [closeDirectory, directoryOpen]);
 
   return (
-    <nav className="hidden items-center gap-2 lg:flex">
-      {HEADER_TABS.map((tab) => {
-        if (tab.children) {
-          const pluginActive = isTabActive(tab, currentHref);
-          return (
-            <div key={tab.label} ref={rootRef} className="relative">
-              <button
-                type="button"
-                aria-haspopup="true"
-                aria-expanded={openPlugin}
-                onClick={() => setOpenPlugin((open) => !open)}
-                className={`flex items-center gap-1.5 ${NAV_LINK_BASE} ${
-                  pluginActive ? NAV_LINK_ACTIVE : NAV_LINK_IDLE
-                } ${openPlugin ? "bg-white/5 text-white" : ""}`}
-              >
-                {tab.label}
-                <Chevron open={openPlugin} />
-              </button>
-              {openPlugin && (
-                <div className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-brand-400/20 bg-surface-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
-                  <span className="block px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-widest text-brand-300/70">
-                    Intelligence
-                  </span>
-                  {tab.children.map((child) => (
-                    <Link
-                      key={child.href}
-                      href={child.href}
-                      onClick={() => setOpenPlugin(false)}
-                      className={`block px-4 py-2.5 text-sm transition-colors ${
-                        child.href === currentHref
-                          ? "bg-brand-400/10 text-brand-200"
-                          : "text-surface-300 hover:bg-surface-800 hover:text-white"
-                      }`}
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        }
-
+    <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {HEADER_TABS.filter((tab) => !tab.children).map((tab) => {
+        const active = tab.href === currentHref;
         return (
           <Link
             key={tab.label}
             href={tab.href}
-            className={`${NAV_LINK_BASE} ${
-              tab.href === currentHref ? NAV_LINK_ACTIVE : NAV_LINK_IDLE
-            }`}
+            aria-current={active ? "page" : undefined}
+            className={`${NAV_LINK_BASE} ${active ? NAV_LINK_ACTIVE : NAV_LINK_IDLE}`}
           >
             {tab.label}
           </Link>
         );
       })}
+
+      <div ref={rootRef} className="relative">
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-haspopup="true"
+          aria-expanded={directoryOpen}
+          onClick={() => setDirectoryOpen((open) => !open)}
+          className={`${NAV_LINK_BASE} ${
+            intelligenceActive || directoryOpen ? NAV_LINK_ACTIVE : NAV_LINK_IDLE
+          }`}
+        >
+          Intelligence
+          <Chevron open={directoryOpen} />
+        </button>
+        {directoryOpen && (
+          <IntelligenceDirectory
+            currentHref={currentHref}
+            onNavigate={() => setDirectoryOpen(false)}
+          />
+        )}
+      </div>
+
+      <button
+        type="button"
+        onClick={onOpenSearch}
+        className="ml-2 inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-white/15 px-3 text-sm text-led-line transition-colors hover:border-white/30 hover:text-led-ivory"
+        aria-label="Search all intelligence surfaces"
+      >
+        <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 103.47 9.8l3.62 3.61a.75.75 0 101.06-1.06l-3.61-3.62A5.5 5.5 0 009 3.5zM5 9a4 4 0 118 0 4 4 0 01-8 0z" clipRule="evenodd" />
+        </svg>
+        <span>Search</span>
+        <kbd className="rounded-[4px] border border-white/15 px-1.5 py-0.5 font-mono text-[11px]">Ctrl K</kbd>
+      </button>
     </nav>
   );
 }
 
-function MobileNav({
+function MobileDrawer({
   currentHref,
   open,
-  onNavigate,
+  onClose,
+  onOpenSearch,
 }: {
   currentHref?: string;
   open: boolean;
-  onNavigate: () => void;
+  onClose: () => void;
+  onOpenSearch: () => void;
 }) {
   const [expanded, setExpanded] = useState<string[]>([
-    ...HEADER_TABS.filter((tab) => isTabActive(tab, currentHref)).map(
-      (tab) => tab.label
-    ),
+    ...INTELLIGENCE_GROUPS.filter((group) =>
+      group.links.some((link) => link.href === currentHref)
+    ).map((group) => group.id),
   ]);
 
   useLockBodyScroll(open);
 
-  const toggleGroup = (label: string) => {
-    setExpanded((prev) =>
-      prev.includes(label)
-        ? prev.filter((item) => item !== label)
-        : [...prev, label]
+  if (!open) return null;
+
+  const toggleGroup = (id: string) => {
+    setExpanded((current) =>
+      current.includes(id)
+        ? current.filter((entry) => entry !== id)
+        : [...current, id]
     );
   };
 
   return (
-    <>
-      {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={onNavigate}
-            aria-hidden="true"
-          />
-          <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm overflow-y-auto border-l border-white/10 bg-surface-950/98 shadow-2xl shadow-black/50">
-            <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-              <Logo />
-              <button
-                type="button"
-                onClick={onNavigate}
-                aria-label="Close menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-surface-400 transition-colors hover:bg-white/5 hover:text-white"
+    <div className="fixed inset-0 z-[60] lg:hidden">
+      <button
+        type="button"
+        aria-label="Close navigation"
+        className="absolute inset-0 bg-led-deep/70"
+        onClick={onClose}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Application navigation"
+        className="absolute right-0 top-0 flex h-full w-[88%] max-w-sm flex-col border-l border-white/10 bg-led-deep"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+          <Logo />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] text-led-line hover:bg-white/5 hover:text-led-ivory"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="border-b border-white/10 p-4">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="flex min-h-[48px] w-full items-center gap-3 rounded-[4px] border border-white/15 px-4 text-left text-sm text-led-line hover:border-white/30 hover:text-led-ivory"
+          >
+            <svg className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 103.47 9.8l3.62 3.61a.75.75 0 101.06-1.06l-3.61-3.62A5.5 5.5 0 009 3.5zM5 9a4 4 0 118 0 4 4 0 01-8 0z" clipRule="evenodd" />
+            </svg>
+            Search all surfaces
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile primary">
+          {HEADER_TABS.filter((tab) => !tab.children).map((tab) => {
+            const active = tab.href === currentHref;
+            return (
+              <Link
+                key={tab.label}
+                href={tab.href}
+                onClick={onClose}
+                aria-current={active ? "page" : undefined}
+                className={`mb-1 flex min-h-[48px] items-center rounded-[4px] px-4 text-base font-medium ${
+                  active
+                    ? "bg-white/10 text-led-ivory"
+                    : "text-led-line hover:bg-white/5 hover:text-led-ivory"
+                }`}
               >
-                <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-                </svg>
-              </button>
-            </div>
+                {tab.label}
+              </Link>
+            );
+          })}
 
-            <nav className="px-3 py-4">
-              {HEADER_TABS.map((tab) => {
-                const active = isTabActive(tab, currentHref);
-                const groupOpen = expanded.includes(tab.label);
-                const hasChildren = !!tab.children?.length;
-
-                if (!hasChildren) {
-                  return (
-                    <Link
-                      key={tab.label}
-                      href={tab.href}
-                      onClick={onNavigate}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                        active
-                          ? "bg-brand-500/15 text-white"
-                          : "text-surface-200 hover:bg-white/5 hover:text-white"
-                      }`}
-                    >
-                      {tab.label}
-                    </Link>
-                  );
-                }
-
-                return (
-                  <div key={tab.label} className="mb-1">
-                    <button
-                      type="button"
-                      aria-expanded={groupOpen}
-                      onClick={() => toggleGroup(tab.label)}
-                      className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                        active
-                          ? "bg-brand-500/15 text-white"
-                          : "text-surface-200 hover:bg-white/5 hover:text-white"
-                      }`}
-                    >
-                      {tab.label}
-                      <Chevron open={groupOpen} />
-                    </button>
-                    {groupOpen && (
-                      <div className="mt-1 space-y-0.5 border-l border-white/10 pl-3">
-                        {tab.children!.map((child) => (
+          <p className="px-4 pb-2 pt-5 text-xs font-semibold uppercase tracking-[0.09em] text-led-unverified">
+            Intelligence
+          </p>
+          {INTELLIGENCE_GROUPS.map((group) => {
+            const groupOpen = expanded.includes(group.id);
+            const groupActive = group.links.some((link) => link.href === currentHref);
+            return (
+              <div key={group.id} className="mb-1">
+                <button
+                  type="button"
+                  aria-expanded={groupOpen}
+                  onClick={() => toggleGroup(group.id)}
+                  className={`flex min-h-[48px] w-full items-center justify-between rounded-[4px] px-4 text-left text-sm font-medium ${
+                    groupActive
+                      ? "bg-white/10 text-led-ivory"
+                      : "text-led-line hover:bg-white/5 hover:text-led-ivory"
+                  }`}
+                >
+                  {group.label}
+                  <Chevron open={groupOpen} />
+                </button>
+                {groupOpen && (
+                  <ul className="mb-2 ml-4 border-l border-white/10 pl-2">
+                    {group.links.map((link) => {
+                      const active = link.href === currentHref;
+                      return (
+                        <li key={link.href}>
                           <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={onNavigate}
-                            className={`block rounded-lg px-4 py-2.5 text-sm transition-colors ${
-                              child.href === currentHref
-                                ? "bg-brand-400/10 text-brand-200"
-                                : "text-surface-300 hover:bg-white/5 hover:text-white"
+                            href={link.href}
+                            onClick={onClose}
+                            aria-current={active ? "page" : undefined}
+                            className={`flex min-h-[44px] items-center rounded-[4px] px-3 text-sm ${
+                              active
+                                ? "font-medium text-led-ivory"
+                                : "text-led-unverified hover:bg-white/5 hover:text-led-ivory"
                             }`}
                           >
-                            {child.label}
+                            {link.label}
                           </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
-        </div>
-      )}
-    </>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
   );
 }
 
@@ -290,13 +328,14 @@ export default function AppHeader({
   currentHref,
   transparent = false,
 }: {
-  /** The href of the current page, used to highlight the active tab. */
+  /** The href of the current page, used to highlight the active surface. */
   currentHref?: string;
   /** When true the header has no background until the page scrolls. */
   transparent?: boolean;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     if (!transparent) return;
@@ -305,43 +344,48 @@ export default function AppHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, [transparent]);
 
+  const openPalette = useCallback(() => {
+    setMobileOpen(false);
+    setPaletteOpen(true);
+  }, []);
+
+  useCommandPaletteShortcut(openPalette);
+
   const solid = !transparent || scrolled;
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
           solid
-            ? "border-b border-white/5 bg-surface-950/90 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            ? "border-white/10 bg-led-deep"
+            : "border-transparent bg-led-deep/80"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-8">
           <Logo />
-          <DesktopNav currentHref={currentHref} />
+          <DesktopNav currentHref={currentHref} onOpenSearch={openPalette} />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-surface-300 transition-colors hover:bg-white/5 hover:text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] text-led-line hover:bg-white/5 hover:text-led-ivory lg:hidden"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
           >
             <svg className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                fillRule="evenodd"
-                d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z"
-                clipRule="evenodd"
-              />
+              <path fillRule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10zm0 5.25a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clipRule="evenodd" />
             </svg>
           </button>
         </div>
       </header>
 
-      <MobileNav
+      <MobileDrawer
         currentHref={currentHref}
         open={mobileOpen}
-        onNavigate={() => setMobileOpen(false)}
+        onClose={() => setMobileOpen(false)}
+        onOpenSearch={openPalette}
       />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>
   );
 }

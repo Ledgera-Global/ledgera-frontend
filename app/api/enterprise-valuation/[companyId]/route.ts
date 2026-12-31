@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { handleApiGet } from "@/lib/backendProxy";
 import { DEFAULT_VALUATION } from "@/lib/data/defaults";
-import type { EnterpriseValuation } from "@/lib/types/acquisition";
 
 export async function GET(
   req: NextRequest,

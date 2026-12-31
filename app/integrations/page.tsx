@@ -242,33 +242,26 @@ export default function IntegrationsPage() {
                               Demo data active
                             </span>
                           ) : integration.authType === "api-token" && (integration.fields?.length ?? 0) > 0 ? (
-                            <button
-                              onClick={async () => {
-                                window.location.href = `/api/oauth/connect/${integration.provider}?companyId=${companyId}`;
-                              }}
+                            <a
+                              href={`/api/oauth/connect/${integration.provider}?companyId=${companyId}`}
                               className="rounded-full bg-brand-500/90 px-4 py-1.5 text-xs font-medium text-surface-950 transition-all hover:bg-brand-400 hover:scale-[1.02]"
                             >
                               Connect &rarr;
-                            </button>
+                            </a>
                           ) : integration.authType === "webhook" ? (
-                            <button
-                              onClick={async () => {
-                                window.location.href = `/api/oauth/connect/${integration.provider}?companyId=${companyId}`;
-                              }}
+                            <a
+                              href={`/api/oauth/connect/${integration.provider}?companyId=${companyId}`}
                               className="rounded-full bg-brand-500/90 px-4 py-1.5 text-xs font-medium text-surface-950 transition-all hover:bg-brand-400 hover:scale-[1.02]"
                             >
                               Setup &rarr;
-                            </button>
+                            </a>
                           ) : OAUTH_CONNECTABLE.has(integration.provider) ? (
-                            <button
-                              onClick={async () => {
-                                // Providers with a connect flow: OAuth redirect or API-token form
-                                window.location.href = `/api/oauth/connect/${integration.provider}?companyId=${companyId}`;
-                              }}
+                            <a
+                              href={`/api/oauth/connect/${integration.provider}?companyId=${companyId}`}
                               className="rounded-full bg-brand-500/90 px-4 py-1.5 text-xs font-medium text-surface-950 transition-all hover:bg-brand-400 hover:scale-[1.02]"
                             >
                               Connect &rarr;
-                            </button>
+                            </a>
                           ) : (
                             <span className="rounded-full border border-surface-700/30 bg-surface-800/30 px-4 py-1.5 text-xs font-medium text-surface-500">
                               Coming soon

@@ -30,7 +30,6 @@ import type {
   DiligenceReport,
   EnterpriseValuation,
   RollupStrategy,
-  LiveEvData,
   MultiplePotential,
   InstitutionalReadiness,
 } from "@/lib/types/acquisition";
@@ -64,7 +63,7 @@ export default function AcquisitionPage() {
       setReadiness(DEFAULT_READINESS);
       setLoading(false);
     })();
-  }, []);
+  }, [COMPANY_ID]);
 
   return (
     <div className="min-h-screen bg-surface-950 text-surface-100">

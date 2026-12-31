@@ -1,51 +1,34 @@
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { INSTITUTIONAL_LINKS } from "@/lib/navigation/intelligenceNav";
 
-// ─── Intelligence Navigation ─────────────────────────────────────────
-// Groups the institutional pages under a single dropdown so the header
-// stays clean while keeping one-click access to every module.
+export { INSTITUTIONAL_LINKS } from "@/lib/navigation/intelligenceNav";
+export type { IntelligenceLink as InstitutionalLink } from "@/lib/navigation/intelligenceNav";
 
-export interface InstitutionalLink {
-  label: string;
-  href: string;
-}
-
-export const INSTITUTIONAL_LINKS: InstitutionalLink[] = [
-  { label: "Command Center", href: "/analytics/command-center" },
-  { label: "Metric Standard", href: "/analytics/metric-standard" },
-  { label: "Capital Intelligence", href: "/analytics/capital" },
-  { label: "Portfolio", href: "/analytics/portfolio" },
-  { label: "Portfolio OS", href: "/analytics/portfolio-os" },
-  { label: "Weekly CEO Briefing", href: "/analytics/executive" },
-  { label: "Institutional Risk", href: "/analytics/institutional-risk" },
-  { label: "Live Visibility", href: "/analytics/live" },
-  { label: "Corporate Risk Ledger", href: "/analytics/risk-ledger" },
-  { label: "Value Recovery Ledger", href: "/analytics/value-recovery" },
-  { label: "Lender Readiness", href: "/analytics/lender-readiness" },
-  { label: "Exit Readiness", href: "/analytics/exit-readiness" },
-  { label: "Value Growth", href: "/analytics/value-growth" },
-  { label: "Acquisition & Diligence", href: "/analytics/acquisition" },
-  { label: "Acquisition Intelligence", href: "/analytics/acquisition-intelligence" },
-  { label: "Missed Calls", href: "/analytics/missed-calls" },
-  { label: "Marketing Profit", href: "/analytics/marketing-profit" },
-  { label: "Benchmarks", href: "/analytics/benchmarks" },
-  { label: "Interventions", href: "/analytics/interventions" },
-  { label: "Data Coverage", href: "/analytics/data-coverage" },
-  { label: "Assurance Cases", href: "/analytics/assurance-cases" },
-  { label: "Decision Intelligence", href: "/analytics/decisions" },
-];
-
+/**
+ * Compatibility surface for older callers.
+ *
+ * The shared AppHeader now uses the bounded grouped directory and the command
+ * palette. This component retains the same export names while applying the
+ * same fixed-height, scrolling container rules, so no consumer can reintroduce
+ * a page-overflowing list.
+ */
 export default function InstitutionalNav({
   currentHref,
-  linkClassName = "border border-brand-400/30 bg-brand-500/10 text-sm font-medium text-brand-100 hover:border-brand-400/50 hover:bg-brand-500/20 transition-colors",
+  linkClassName = "min-h-[44px] rounded-[4px] border border-white/15 px-4 text-sm font-medium text-led-line hover:border-white/30 hover:text-led-ivory",
 }: {
   currentHref?: string;
   linkClassName?: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Close on outside click and on Escape.
+  const close = useCallback((returnFocus = false) => {
+    setIsOpen(false);
+    if (returnFocus) triggerRef.current?.focus();
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     const onPointerDown = (event: MouseEvent | TouchEvent) => {
@@ -54,7 +37,10 @@ export default function InstitutionalNav({
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close(true);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("touchstart", onPointerDown);
@@ -64,7 +50,7 @@ export default function InstitutionalNav({
       document.removeEventListener("touchstart", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen]);
+  }, [close, isOpen]);
 
   const isActive =
     currentHref != null &&
@@ -73,31 +59,16 @@ export default function InstitutionalNav({
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="true"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 ${linkClassName} ${
-          isOpen || isActive
-            ? "border-brand-400/60 bg-brand-500/25 text-white"
-            : ""
-        }`}
+        className={`inline-flex items-center gap-2 ${linkClassName} ${isActive ? "border-white/40 text-led-ivory" : ""}`}
       >
-        <svg
-          className="h-3.5 w-3.5"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path
-            fillRule="evenodd"
-            d="M9.661 2.237a.531.531 0 01.678 0 11.947 11.947 0 003.346 2.032.531.531 0 01.505.728c-.127.34-.274.673-.44 1A10.947 10.947 0 0010 15a10.947 10.947 0 00-3.75-9.003.531.531 0 01.505-.728 11.947 11.947 0 003.346-2.032z"
-            clipRule="evenodd"
-          />
-        </svg>
         Intelligence
         <svg
-          className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`}
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
@@ -111,24 +82,27 @@ export default function InstitutionalNav({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-brand-400/20 bg-surface-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
-          <span className="block px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-widest text-brand-300/70">
+        <div className="absolute right-0 top-full z-50 mt-2 w-[min(320px,calc(100vw-32px))] overflow-hidden rounded-[8px] border border-led-line bg-led-white shadow-xl">
+          <p className="border-b border-led-line px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-led-slate">
             Intelligence
-          </span>
-          {INSTITUTIONAL_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className={`block px-4 py-2.5 text-sm transition-colors ${
-                link.href === currentHref
-                  ? "bg-brand-400/10 text-brand-200"
-                  : "text-surface-300 hover:bg-surface-800 hover:text-white"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          </p>
+          <ul className="max-h-[min(480px,calc(100vh-120px))] overflow-y-auto p-2">
+            {INSTITUTIONAL_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block rounded-[4px] px-3 py-2.5 text-sm ${
+                    link.href === currentHref
+                      ? "bg-led-ivory font-medium text-led-forest"
+                      : "text-led-graphite hover:bg-led-ivory hover:text-led-capital"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

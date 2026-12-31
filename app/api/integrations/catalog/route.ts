@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const BACKEND_URL = process.env.LEDGERA_BACKEND_URL || "http://localhost:4000";
 
@@ -10,7 +10,7 @@ const BACKEND_URL = process.env.LEDGERA_BACKEND_URL || "http://localhost:4000";
  * provider in the backend automatically surfaces it here - no redeploy
  * of the frontend page code is required.
  */
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const res = await fetch(`${BACKEND_URL}/integrations/catalog`, {
       method: "GET",

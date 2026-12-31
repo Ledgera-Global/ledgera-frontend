@@ -54,7 +54,7 @@ function Bar({ label, value, max, color = "bg-brand-400", ffn = (v: number) => S
   );
 }
 
-function StatusBadge({ status, good, warn, bad }: { status: string; good: string; warn: string; bad: string }) {
+function StatusBadge({ status, good, warn }: { status: string; good: string; warn: string }) {
   const lower = status.toLowerCase();
   const color = lower === good ? "text-emerald-300 border-emerald-400/20 bg-emerald-400/10" :
     lower === warn ? "text-amber-300 border-amber-400/20 bg-amber-400/10" :
@@ -257,7 +257,7 @@ export default function InstitutionalRiskPage() {
       setDashboard(d);
       setLoading(false);
     })();
-  }, []);
+  }, [COMPANY_ID]);
 
   const d = dashboard;
   const f = d?.financial;
@@ -370,7 +370,7 @@ export default function InstitutionalRiskPage() {
                       </div>
                       <p className="text-xs text-surface-400 text-center">{f!.debtToEbitda.assessment}</p>
                       <div className="w-full border-t border-white/5 pt-3 space-y-1.5">
-                        {Object.entries(f!.debtHealth.factors).filter(([_, v]) => v > 0).slice(0, 5).map(([k, v]) => (
+                        {Object.entries(f!.debtHealth.factors).filter(([, v]) => v > 0).slice(0, 5).map(([k, v]) => (
                           <div key={k} className="flex justify-between text-xs">
                             <span className="text-surface-400 capitalize">{k.replace(/([A-Z])/g, ' $1').trim()}</span>
                             <span className="text-surface-200">{v}/100</span>
@@ -450,7 +450,7 @@ export default function InstitutionalRiskPage() {
                       </div>
                       <div className="rounded-xl border border-white/10 bg-surface-900/50 p-3 flex items-center justify-between">
                         <span className="text-xs text-surface-300">Covenant Status</span>
-                        <StatusBadge status={r!.covenantStatus} good="compliant" warn="watch" bad="at risk" />
+                        <StatusBadge status={r!.covenantStatus} good="compliant" warn="watch" />
                       </div>
                       <div className="rounded-xl border border-white/10 bg-surface-900/50 p-3 flex items-center justify-between">
                         <span className="text-xs text-surface-300">Covenants at Risk</span>
@@ -641,7 +641,7 @@ export default function InstitutionalRiskPage() {
                             <td className="py-2 px-4 text-surface-400">{c.threshold}</td>
                             <td className="py-2 px-4 text-surface-300">{c.currentValue}</td>
                             <td className="py-2 pl-4 text-right">
-                              <StatusBadge status={c.status} good="compliant" warn="watch" bad="at risk" />
+                              <StatusBadge status={c.status} good="compliant" warn="watch" />
                             </td>
                           </tr>
                         ))}

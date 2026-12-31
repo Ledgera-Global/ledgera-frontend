@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { handleApiGet } from "@/lib/backendProxy";
 
 const demoData = { cashIn: 120000, cashOut: 132000, realCashFlow: -12000 };

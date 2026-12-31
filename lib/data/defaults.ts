@@ -13,7 +13,6 @@ import type {
   InstitutionalReadiness,
   ActivityEvent,
   ValueCreationBreakdown,
-  MultipleFactor,
 } from "@/lib/types/acquisition";
 
 const now = new Date().toISOString();
