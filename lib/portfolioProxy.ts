@@ -18,7 +18,7 @@ import {
  * matches. A portfolio is the one object in this product that deliberately
  * spans companies, so there is no single `companyId` that the check could
  * compare against. Reusing that helper would mean either inventing a company to
- * match - authorising the wrong thing - or dropping the check and leaving a
+ * match - authorizing the wrong thing - or dropping the check and leaving a
  * helper whose name promises a guarantee it no longer makes.
  *
  * So the portfolio gets its own proxy with its own, weaker, honest promise:

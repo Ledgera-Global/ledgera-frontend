@@ -148,11 +148,11 @@ export const ACQUISITION_INTELLIGENCE_DEMO: AcquisitionPortfolio = {
           },
           {
             key: "synergy_realization",
-            label: "Synergy realisation",
+            label: "Synergy realization",
             weight: 15,
             status: "strong",
             value: 101.4,
-            statement: "101% of the annual synergy target is being realised.",
+            statement: "101% of the annual synergy target is being realized.",
           },
           {
             key: "retention",
@@ -285,11 +285,11 @@ export const ACQUISITION_INTELLIGENCE_DEMO: AcquisitionPortfolio = {
           },
           {
             key: "synergy_realization",
-            label: "Synergy realisation",
+            label: "Synergy realization",
             weight: 15,
             status: "weak",
             value: 57.5,
-            statement: "58% of the annual synergy target is being realised.",
+            statement: "58% of the annual synergy target is being realized.",
           },
           {
             key: "retention",

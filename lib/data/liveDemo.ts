@@ -24,7 +24,7 @@ import type {
  *    with no spend source behind it the backend reports that unknown too.
  *
  * Timestamps are anchored to a fixed instant so the preview reads the same on
- * every load rather than ageing into nonsense.
+ * every load rather than aging into nonsense.
  */
 
 const GENERATED_AT = "2026-10-01T12:40:00.000Z";
@@ -150,7 +150,7 @@ export const LIVE_IDENTITY_DEMO: InstitutionalIdentity = {
       value: 52,
       unit: "percent",
       statement:
-        "52% after labour and materials, measured from the cost records attached to each job.",
+        "52% after labor and materials, measured from the cost records attached to each job.",
       sources: ["servicetitan", "quickbooks"],
       priorValue: 49,
       changePct: 6.1,
@@ -161,7 +161,7 @@ export const LIVE_IDENTITY_DEMO: InstitutionalIdentity = {
       status: "adequate",
       value: 17,
       unit: "percent",
-      statement: "17% after labour, materials, overhead and payroll.",
+      statement: "17% after labor, materials, overhead and payroll.",
       sources: ["servicetitan", "quickbooks", "gusto"],
       priorValue: 16,
       changePct: 6.3,
@@ -354,7 +354,7 @@ export const LIVE_EVENTS_DEMO: EconomicEvent[] = [
     companyId: "companyA",
     kind: "signal_raised",
     source: "ledgera",
-    title: "Receivables ageing on two commercial accounts",
+      title: "Receivables aging on two commercial accounts",
     detail: "Two invoices crossed 45 days with no partial payment recorded.",
     amountCents: -2_840_000,
     impactClass: "risk",

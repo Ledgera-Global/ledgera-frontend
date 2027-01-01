@@ -21,7 +21,7 @@ export const OVERVIEW_VIEWS: OverviewView[] = [
         id: "cash",
         label: "Cash",
         statement:
-            "Payroll is covered, receivables are ageing, and the next 13 weeks are funded without new debt.",
+            "Payroll is covered, receivables are aging, and the next 13 weeks are funded without new debt.",
         metrics: [
             {
                 eyebrow: "Cash runway",
@@ -53,7 +53,7 @@ export const OVERVIEW_VIEWS: OverviewView[] = [
                 eyebrow: "Gross margin",
                 value: "41.2%",
                 delta: { tone: "unfavorable", label: "Down 1.8 points YoY" },
-                footnote: "Illustrative. Revenue less direct labour, materials, and warranty.",
+                footnote: "Illustrative. Revenue less direct labor, materials, and warranty.",
             },
             {
                 eyebrow: "Recoverable leakage",
@@ -65,7 +65,7 @@ export const OVERVIEW_VIEWS: OverviewView[] = [
                 eyebrow: "Callback cost",
                 value: "$71K",
                 delta: { tone: "unfavorable", label: "Up 12% versus prior period" },
-                footnote: "Illustrative. Warranty labour and truck rolls on repeated visits.",
+                footnote: "Illustrative. Warranty labor and truck rolls on repeated visits.",
             },
         ],
     },
@@ -79,7 +79,7 @@ export const OVERVIEW_VIEWS: OverviewView[] = [
                 eyebrow: "Adjusted EBITDA",
                 value: "$2.41M",
                 delta: { tone: "favorable", label: "Add-backs documented" },
-                footnote: "Illustrative. Owner compensation normalised; one-off items evidenced.",
+                footnote: "Illustrative. Owner compensation normalized; one-off items evidenced.",
             },
             {
                 eyebrow: "Multiple range",
@@ -126,7 +126,7 @@ export const ECONOMIC_OUTCOMES: Outcome[] = [
     {
         eyebrow: "Outcome three",
         title: "Enterprise value",
-        body: "Earnings are normalised on a published standard, so the multiple a buyer or lender applies is argued from evidence rather than from a spreadsheet.",
+        body: "Earnings are normalized on a published standard, so the multiple a buyer or lender applies is argued from evidence rather than from a spreadsheet.",
         proof: "Definitions, adjustments, and snapshots are sealed and inspectable.",
         href: "/analytics/value-growth",
         linkLabel: "See enterprise value",
@@ -162,7 +162,7 @@ export const DEMO_STATIONS: DemoStation[] = [
         label: "Quarter end",
         question: "What is this business worth and what would lift it?",
         answer:
-            "Normalised EBITDA, the drivers behind the multiple, and the actions that move it, each with an evidence trail.",
+            "Normalized EBITDA, the drivers behind the multiple, and the actions that move it, each with an evidence trail.",
         href: "/analytics/exit-readiness",
         linkLabel: "Open exit readiness",
     },
@@ -234,7 +234,7 @@ export const PERSONAS: Persona[] = [
     {
         title: "Private equity",
         tagline: "Portfolio intelligence",
-        body: "Standardise financial and operational data across portfolio companies and identify value-creation opportunities from one comparable view.",
+        body: "Standardize financial and operational data across portfolio companies and identify value-creation opportunities from one comparable view.",
         href: "/analytics/portfolio-os",
         linkLabel: "Portfolio view",
     },
@@ -248,7 +248,7 @@ export const PERSONAS: Persona[] = [
     {
         title: "Strategic acquirer",
         tagline: "Acquisition intelligence",
-        body: "Assess companies, normalise financial information, and monitor post-acquisition performance on a common operating layer.",
+        body: "Assess companies, normalize financial information, and monitor post-acquisition performance on a common operating layer.",
         href: "/analytics/acquisition-intelligence",
         linkLabel: "Acquisition view",
     },
@@ -271,14 +271,14 @@ export const ARCHITECTURE_STAGES: ArchitectureStage[] = [
     {
         step: "02",
         title: "Normalization",
-        body: "Chart of accounts mapping, vendor normalisation, and canonical periods across entities and locations.",
+        body: "Chart of accounts mapping, vendor normalization, and canonical periods across entities and locations.",
         examples: ["Account mapping", "Period alignment", "Entity roll-up"],
     },
     {
         step: "03",
         title: "Intelligence",
         body: "Earnings, margin, cash, and risk computed on published definitions with the evidence retained.",
-        examples: ["Normalised earnings", "Leakage", "Covenants"],
+        examples: ["Normalized earnings", "Leakage", "Covenants"],
     },
     {
         step: "04",
@@ -299,7 +299,7 @@ export const INDUSTRY_QUESTIONS = [
     "What does a technician actually contribute after truck and callback cost?",
     "Which marketing spend produces margin rather than leads?",
     "How much revenue never converted because a call went unanswered?",
-    "What is the business worth on normalised, documented earnings?",
+    "What is the business worth on normalized, documented earnings?",
     "Does the covenant hold if receivables age one band further?",
 ];
 

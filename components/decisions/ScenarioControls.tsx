@@ -49,14 +49,14 @@ export function ScenarioControls({
     function validateAmount(): string | null {
         if (templateId === "illustrative-uplift") return null;
         if (baselineDirectLabor === null || baselineDirectLabor <= 0) {
-            return "No measured direct labour exists to remove.";
+            return "No measured direct labor exists to remove.";
         }
         const value = Number(amount);
         if (!Number.isFinite(value) || value <= 0) {
-            return "Enter a positive direct-labour amount.";
+            return "Enter a positive direct-labor amount.";
         }
         if (value > baselineDirectLabor) {
-            return "The removal cannot exceed the measured direct-labour cost.";
+            return "The removal cannot exceed the measured direct-labor cost.";
         }
         return null;
     }
@@ -143,7 +143,7 @@ export function ScenarioControls({
                 <label className="text-sm font-medium">
                     {templateId === "illustrative-uplift"
                         ? "Multiple movement (points)"
-                        : "Direct labour to remove (USD)"}
+                        : "Direct labor to remove (USD)"}
                     <input
                         className="mt-2 min-h-11 w-full rounded-[4px] border border-led-line bg-led-white px-3 py-2"
                         type="number"

@@ -251,7 +251,7 @@ export const DECISION_CHAIN_DEMO: DecisionChainRead = {
         "A preview recommendation may be produced without changing any record.",
       inputsDigest: "demo-inputs-digest",
       inputs: { preview: true },
-      recommendation: { statement: "Review the illustrative labour ledger." },
+      recommendation: { statement: "Review the illustrative labor ledger." },
       amountCents: null,
       decidedAt: "2026-12-29T09:00:00.000Z",
       sequence: 1,

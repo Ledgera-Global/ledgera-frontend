@@ -12,7 +12,7 @@ import type {
  * signed-in owner a fabricated profit bridge is worse than showing an error.
  *
  * Both fixtures are internally consistent: the four bridge components sum
- * exactly to the gross profit change, and each window's revenue minus labour
+ * exactly to the gross profit change, and each window's revenue minus labor
  * minus materials equals its stated gross profit. A fixture that does not add up
  * teaches the reader to distrust the real one.
  */
@@ -135,7 +135,7 @@ const PROBOOK_ATTRIBUTION: InterventionAttribution = {
     netEbitdaEffectCents: 5_562_900,
     annualisedNetEffectCents: 33_286_200,
     verdict:
-      "Net EBITDA rose by $55,629 across the measured window and the vendor was paid $10,000 for it. Annualised, that is $332,862 against $60,000 a year.",
+      "Net EBITDA rose by $55,629 across the measured window and the vendor was paid $10,000 for it. Annualized, that is $332,862 against $60,000 a year.",
   },
   caveats: [
     {

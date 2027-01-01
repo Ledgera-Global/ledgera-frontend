@@ -15,7 +15,7 @@ import type {
  *    participant, and those two facts have to read differently on screen.
  * 2. Dates are formatted in UTC from the ISO string without touching the host
  *    locale, so the server-rendered and client-rendered markup agree.
- * 3. An action the surface does not recognise is displayed as written. The
+ * 3. An action the surface does not recognize is displayed as written. The
  *    backend treats it as not granted, and the screen says "not granted" too
  *    rather than pretending the row is a withdrawal.
  */
@@ -114,7 +114,7 @@ export function actionLabel(action: string): string {
  * Whether a recorded row counts as consent in force.
  *
  * Only an exact `granted` does. This mirrors the backend's fail-closed rule, so
- * an unrecognised value cannot appear to the customer as a standing grant.
+ * an unrecognized value cannot appear to the customer as a standing grant.
  */
 export function isGrantAction(action: string): boolean {
   return action === "granted";

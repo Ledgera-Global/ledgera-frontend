@@ -52,7 +52,7 @@ export interface MetricGap {
 /**
  * The distance between this company and the cohort median, oriented by the
  * metric's own declared direction rather than by a list of keys the surface
- * happens to remember. A metric the surface does not recognise still gets the
+ * happens to remember. A metric the surface does not recognize still gets the
  * right answer, because the direction travels with the metric.
  */
 export function gapFor(metric: BenchmarkMetric): MetricGap {

@@ -71,7 +71,7 @@ export default function AcquisitionValueCreation({
         <Figure label="Purchase price" value={formatUsd(purchasePrice)} />
         <Figure label="Entry multiple" value={formatMultiple(entryMultiple)} />
         <Figure label="EBITDA underwritten" value={formatUsd(underwrittenEbitda)} />
-        <Figure label="EBITDA now, annualised" value={formatUsd(actualEbitda)} />
+        <Figure label="EBITDA now, annualized" value={formatUsd(actualEbitda)} />
         <Figure
           label="Value at entry multiple"
           value={formatUsd(currentValueAtEntryMultiple)}
@@ -95,7 +95,7 @@ export default function AcquisitionValueCreation({
   );
 }
 
-/** One labelled figure. Tone is passed rather than derived so colour never lies. */
+/** One labelled figure. Tone is passed rather than derived so color never lies. */
 function Figure({
   label,
   value,

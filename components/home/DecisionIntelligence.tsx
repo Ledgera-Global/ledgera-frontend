@@ -60,7 +60,7 @@ export function DecisionIntelligence() {
               change="Warranty and callback cost rose 12% while revenue was flat in the same period."
               action="Re-price the two affected job types and put a callback review on the branch that is dragging."
               rationale="Margin is recovered by fixing the specific work that loses money, not by raising prices across the board."
-              worth="$96K annualised at the current mix, visible within two quarters."
+              worth="$96K annualized at the current mix, visible within two quarters."
               proof="Gross margin on the two job types at the next close, measured against the same period last year."
               actions={[
                 {

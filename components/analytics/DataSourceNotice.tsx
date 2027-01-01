@@ -60,20 +60,20 @@ export default function DataSourceNotice({
         <p className="text-sm font-semibold">
           {isDemo
             ? demoTitle ?? "Showing the worked example, not your books"
-            : `${capitalise(subject)} could not be read`}
+            : `${capitalize(subject)} could not be read`}
         </p>
         <p className="text-sm leading-relaxed opacity-90">
           {isDemo
             ? demoBody ??
               `No live ${subject} was returned for this company, so the numbers below come from the bundled sample company. They demonstrate how the analysis reads; they are not a claim about your business.`
-            : `The backend refused or did not answer the read, so nothing is shown rather than the sample figures. ${capitalise(subject)} will populate once the connection is restored.`}
+            : `The backend refused or did not answer the read, so nothing is shown rather than the sample figures. ${capitalize(subject)} will populate once the connection is restored.`}
         </p>
       </div>
     </div>
   );
 }
 
-function capitalise(word: string): string {
+function capitalize(word: string): string {
   if (word.length === 0) return word;
   return word.charAt(0).toUpperCase() + word.slice(1);
 }

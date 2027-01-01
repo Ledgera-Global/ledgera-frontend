@@ -118,7 +118,7 @@ export default function InterventionsPage() {
                     tone={attribution.ebitda.netEbitdaEffectCents}
                   />
                   <MetricCard
-                    label="Annualised"
+                    label="Annualized"
                     value={formatSignedUsd(attribution.ebitda.annualisedNetEffectCents)}
                     sub="Straight-line, not a forecast"
                     tone={attribution.ebitda.annualisedNetEffectCents}

@@ -22,7 +22,7 @@ export const LAYER_LABEL: Record<DataLayer, string> = {
 /** What a connected layer lets the product see. */
 export const LAYER_CARRIES: Record<DataLayer, string> = {
   demand: "Where leads come from and what they cost",
-  operating: "Jobs, tickets, labour and materials per job",
+  operating: "Jobs, tickets, labor and materials per job",
   financial: "Period expenses, accruals and the real bottom line",
   money: "Cash actually received, refunds and timing",
   people: "Payroll, headcount and hours worked",

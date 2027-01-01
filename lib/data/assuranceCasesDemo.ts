@@ -87,7 +87,7 @@ export const ASSURANCE_CASES_DEMO: AssuranceCaseListResponse = {
       detail:
         "Invoice 7602 was billed at $1,180.00 against a quoted $1,603.00. No change order explains the difference.",
       recommendedAction:
-        "Confirm whether a discount was authorised. If not, rebill the difference.",
+        "Confirm whether a discount was authorized. If not, rebill the difference.",
       status: "written_off",
       ownerUserId: "user_dan",
       dueAt: null,

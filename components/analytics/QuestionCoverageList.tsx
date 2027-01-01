@@ -58,7 +58,7 @@ export default function QuestionCoverageList({
         </h3>
         {blocked.length === 0 ? (
           <p className="mt-2 text-sm text-surface-400">
-            Every question in the catalogue is answerable with the layers connected today.
+            Every question in the catalog is answerable with the layers connected today.
           </p>
         ) : (
           <ul className="mt-3 space-y-2">

@@ -14,7 +14,7 @@ const SYSTEM_CATEGORIES: SystemCategory[] = [
   { name: "General ledger", body: "Chart of accounts, trial balance, invoices, and bills." },
   { name: "Field service", body: "Jobs, dispatch, technicians, maintenance agreements." },
   { name: "Banking", body: "Balances, deposits, and outflows reconciled to the ledger." },
-  { name: "Payroll", body: "Labour cost and headcount by employee and location." },
+  { name: "Payroll", body: "Labor cost and headcount by employee and location." },
   { name: "CRM and marketing", body: "Pipeline, lead source, and spend to margin attribution." },
   { name: "Call intelligence", body: "Answered, missed, and unconverted calls by location." },
 ];

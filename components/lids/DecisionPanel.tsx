@@ -129,7 +129,7 @@ export function DecisionPanel({
           {worth}
         </PanelRow>
 
-        <PanelRow step="08" label="What proves it" onDark={onDark}>
+        <PanelRow step="08" label="What would prove it" onDark={onDark}>
           {proof}
         </PanelRow>
       </div>

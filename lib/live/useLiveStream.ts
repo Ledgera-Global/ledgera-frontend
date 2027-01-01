@@ -61,7 +61,7 @@ export interface LiveStreamResult extends LiveDataState {
 export interface LiveStreamOptions {
   /**
    * False when the page is showing preview data rather than the reader's own.
-   * Defaults to true so existing callers keep the previous behaviour.
+   * Defaults to true so existing callers keep the previous behavior.
    */
   enabled?: boolean;
 }
@@ -106,7 +106,7 @@ export function useLiveStream(
 
   // The retry timer has to call `connect` again from inside `connect`, which
   // reading the callback directly would not allow: the identifier is captured
-  // before it is initialised. The ref is kept current by the mount effect
+  // before it is initialized. The ref is kept current by the mount effect
   // below, so a retry still uses the latest callback for this company.
   const connectRef = useRef<() => void>(() => { });
 

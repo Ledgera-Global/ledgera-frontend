@@ -11,12 +11,12 @@ import type {
  * never served to an authenticated caller and never presented as measured.
  *
  * The arithmetic is deliberately consistent:
- *   revenue 428,000 - direct labour 112,000 - materials 68,000
+ *   revenue 428,000 - direct labor 112,000 - materials 68,000
  *     - payroll 104,000 - other operating 33,000 = 111,000 operating earnings
  *   111,000 - 7,000 owner compensation = 104,000 normalized EBITDA
  *   104,000 x 3.9 = 405,600 entry enterprise value
  *
- * Removing the duplicated 112,000 labour cost moves the scenario in the right
+ * Removing the duplicated 112,000 labor cost moves the scenario in the right
  * direction: costs are positive magnitudes, so the scenario delta is negative.
  */
 
@@ -67,7 +67,7 @@ export const DECISIONS_DEMO: DecisionReadResponse = {
             },
             {
                 key: "direct_labor_cost",
-                label: "Direct labour",
+                label: "Direct labor",
                 amount: 112000,
                 operation: "subtract",
                 factIds: ["companyA:trailing-12-months:direct_labor_cost"],
@@ -253,7 +253,7 @@ export const DECISIONS_DEMO: DecisionReadResponse = {
     scenario: {
         status: "replayed",
         scenarioId: "remove-labor-double-count",
-        scenarioName: "Remove a labour double-count",
+        scenarioName: "Remove a labor double-count",
         generatedAt: "2026-12-29T09:00:00.000Z",
         baseline: {},
         scenario: {},
@@ -261,8 +261,8 @@ export const DECISIONS_DEMO: DecisionReadResponse = {
             {
                 id: "remove-labor-double-count:assumption",
                 statement:
-                    "Job labour is already included in payroll. Removing the job-cost labour line leaves payroll as the single deduction.",
-                basis: "Illustrative management review of the labour ledger.",
+                    "Job labor is already included in payroll. Removing the job-cost labor line leaves payroll as the single deduction.",
+                basis: "Illustrative management review of the labor ledger.",
             },
         ],
         affectedEntities: [],

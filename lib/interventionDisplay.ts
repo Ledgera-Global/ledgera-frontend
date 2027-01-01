@@ -27,7 +27,7 @@ export const GRADE_EXPLANATION: Record<AttributionGrade, string> = {
   directional:
     "A before-and-after comparison moved. Nothing here rules out a company-wide trend, so this is not yet a reason to credit or blame the vendor.",
   supported:
-    "An untreated comparison branch moved less than the treated branch, which prices out the season and the market. It is still observational: only a randomised or staggered rollout would support a causal claim.",
+    "An untreated comparison branch moved less than the treated branch, which prices out the season and the market. It is still observational: only a randomized or staggered rollout would support a causal claim.",
 };
 
 /** Whole-dollar currency from integer cents. */
@@ -49,7 +49,7 @@ export function formatSignedPct(pct: number | null): string {
   return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
 }
 
-/** Colour by direction, used only where the sign is the point. */
+/** Color by direction, used only where the sign is the point. */
 export function signedClass(cents: number): string {
   if (cents > 0) return "text-emerald-400";
   if (cents < 0) return "text-rose-400";

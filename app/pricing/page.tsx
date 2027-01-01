@@ -46,14 +46,14 @@ export default function PricingPage() {
                 <p className="text-xs text-surface-500 mb-1">Monthly subscription <span className="text-brand-300">per location</span></p>
                 <div className="flex items-baseline justify-center gap-1.5">
                   <span className="text-4xl font-bold text-white">$1,250</span>
-                  <span className="text-sm text-surface-400">/month /location</span>
+                  <span className="text-sm text-surface-400">per month, per location</span>
                 </div>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
                 <p className="text-xs text-surface-500 mb-1">One-time implementation <span className="text-brand-300">per location</span></p>
                 <div className="flex items-baseline justify-center gap-1.5">
                   <span className="text-2xl font-bold text-white">$2,500</span>
-                  <span className="text-sm text-surface-400">setup /location</span>
+                  <span className="text-sm text-surface-400">one-time setup per location</span>
                 </div>
               </div>
               <p className="text-xs text-surface-500 pt-1">

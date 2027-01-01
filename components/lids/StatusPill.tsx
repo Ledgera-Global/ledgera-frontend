@@ -16,7 +16,7 @@ type StatusPillProps = {
   className?: string;
 };
 
-// design-system.md §5.5 — text plus a 6px dot. Colour never carries the
+// design-system.md §5.5 — text plus a 6px dot. Color never carries the
 // meaning alone, so the label is always visible.
 const TONE_DOT: Record<StatusTone, string> = {
   favorable: "bg-led-favorable",

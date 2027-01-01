@@ -19,7 +19,7 @@ import {
 /**
  * Learning.
  *
- * Completed modules stay visible. A catalogue that hides what you have finished
+ * Completed modules stay visible. A catalog that hides what you have finished
  * makes progress invisible, and progress is the only reason to open this screen.
  */
 
@@ -101,7 +101,7 @@ export default function LearningPage() {
             {!loading && !error && tracks.length === 0 ? (
                 <EmptyState
                     title="No training published"
-                    body="When the catalogue is seeded, your tracks and progress appear here."
+                    body="When the catalog is seeded, your tracks and progress appear here."
                 />
             ) : null}
 

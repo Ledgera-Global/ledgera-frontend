@@ -117,7 +117,7 @@ export function formatDate(value: string | null): string {
 
 /** A bucket key as a readable label. */
 export function bucketLabel(key: string): string {
-    if (key === "unknown") return "Uncategorised";
+    if (key === "unknown") return "Uncategorized";
     if (key === "unattributed") return "No attribution score";
     return key
         .replace(/[_-]+/g, " ")

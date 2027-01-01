@@ -7,7 +7,7 @@ import { DEFAULT_MULTIPLE_POTENTIAL } from "@/lib/data/defaults";
  *
  * The backend mounts no `/multiple-potential` route and has no engine for one -
  * a defensible exit multiple needs comparable transactions, which are not in
- * this product's data. Proxyng to the absent path produced a guaranteed 404,
+ * this product's data. Proxying to the absent path produced a guaranteed 404,
  * which surfaced to signed-in callers as a 502 "upstream unavailable".
  *
  * Served as a labelled fixture instead: `X-Ledgera-Data-Source: demo` and a

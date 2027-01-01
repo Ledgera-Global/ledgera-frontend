@@ -6,7 +6,7 @@ const paths = [
   {
     eyebrow: "Company-scoped evidence",
     title: "Institutional evidence read",
-    body: "Facts, economic relationships, derived claims, reconstruction checks, and authority records for one company. Signed-out visitors see a labelled preview; a failed live read shows no substitute evidence.",
+    body: "Facts, economic relationships, derived claims, reconstruction checks, and authority records for one company. Signed-out visitors see a labeled preview; a failed live read shows no substitute evidence.",
     href: "/analytics/institutional",
     label: "Inspect institutional evidence",
   },

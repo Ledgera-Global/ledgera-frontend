@@ -21,9 +21,9 @@ export function UnavailableBody({
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-led-slate">
           {signedIn
-            ? "The live read failed for your company, or your session no longer authorises it. An outage is not presented as a preview, and missing data is never replaced with a fixture."
+            ? "The live read failed for your company, or your session no longer authorizes it. An outage is not presented as a preview, and missing data is never replaced with a fixture."
             : preview
-              ? "The server did not return the deliberately labelled public preview. No measured-looking substitute is shown in its place."
+              ? "The server did not return the deliberately labeled public preview. No measured-looking substitute is shown in its place."
               : "Sign in to read the model for your own company. The public preview is shown only when the server deliberately serves it as a preview."}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">

@@ -19,7 +19,7 @@ export function SecurityGovernance() {
               href="/trust"
               className="inline-flex min-h-[44px] items-center rounded-[4px] border border-led-line bg-led-white px-5 text-sm font-medium text-led-graphite hover:border-led-forest"
             >
-              Read the trust centre
+              Read the trust center
             </Link>
           }
         />

@@ -9,8 +9,8 @@ import type { AcquisitionPeriodReading } from "@/lib/types/acquisitionIntelligen
  * the earlier windows has no way to tell whether the deal is improving or
  * sliding, and no way to tell a one-off bad quarter from a trend.
  *
- * The latest window is marked, because "annualised from Q2 2026" is a different
- * claim from "annualised from the trailing twelve months" and the reader is
+ * The latest window is marked, because "annualized from Q2 2026" is a different
+ * claim from "annualized from the trailing twelve months" and the reader is
  * entitled to know which one they are looking at.
  *
  * Each row also carries where its figures came from. `recorded` means somebody
@@ -82,7 +82,7 @@ export default function AcquisitionMeasurementWindows({
                 <Cell label="Revenue" value={period.actualRevenue} />
                 <Cell label="EBITDA" value={period.actualEbitda} />
                 <Cell label="Integration spend" value={period.actualIntegrationCost} />
-                <Cell label="Synergies, annualised" value={period.actualSynergyAnnual} />
+                <Cell label="Synergies, annualized" value={period.actualSynergyAnnual} />
               </div>
             </li>
           );
@@ -90,7 +90,7 @@ export default function AcquisitionMeasurementWindows({
       </ul>
 
       <p className="mt-4 border-t border-white/5 pt-4 text-xs text-surface-500">
-        Revenue and EBITDA from {latest.label} are annualised by the length of the
+        Revenue and EBITDA from {latest.label} are annualized by the length of the
         window and compared against the annual figures written at close.
       </p>
     </div>
@@ -109,7 +109,7 @@ function Cell({ label, value }: { label: string; value: number | null }) {
 /**
  * Where the figures in a window came from.
  *
- * Worded rather than colour-coded alone, because "derived" is not a warning —
+ * Worded rather than color-coded alone, because "derived" is not a warning —
  * it is a different, usually weaker, kind of evidence, and the difference
  * matters most on the window the verdict rests on.
  */

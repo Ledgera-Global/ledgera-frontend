@@ -156,7 +156,7 @@ export default function AcquisitionIntelligencePage() {
                     otherwise.
                   </MethodologyLine>
                   <MethodologyLine>
-                    Post-close revenue and EBITDA are annualised from the most recent
+                    Post-close revenue and EBITDA are annualized from the most recent
                     recorded window, using the length of that window, then measured
                     against the annual figures in the underwriting.
                   </MethodologyLine>

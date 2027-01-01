@@ -48,8 +48,8 @@ function UnavailableState({
         </h2>
         <p className='mt-3 max-w-3xl text-sm leading-6 text-led-slate'>
           {signedIn
-            ? 'The live read failed for your company, or your session no longer authorises it. An outage is not presented as a preview, and missing evidence is never replaced with a fixture.'
-            : 'The server did not return the deliberately labelled public preview. No measured-looking substitute is shown in its place.'}
+            ? 'The live read failed for your company, or your session no longer authorizes it. An outage is not presented as a preview, and missing evidence is never replaced with a fixture.'
+            : 'The server did not return the deliberately labeled public preview. No measured-looking substitute is shown in its place.'}
         </p>
         <div className='mt-5 flex flex-wrap gap-3'>
           <button
@@ -138,7 +138,7 @@ export default function InstitutionalEvidencePage() {
                 <SectionHeading
                   eyebrow='Reading the evidence'
                   title='What each provenance state means'
-                  description='Colour is never the only signal. Every state is written on the fact itself, and an unknown state publishes no amount.'
+                  description='Color is never the only signal. Every state is written on the fact itself, and an unknown state publishes no amount.'
                 />
                 <EvidenceLegend />
               </section>

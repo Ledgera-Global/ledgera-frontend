@@ -172,12 +172,12 @@ export function buildActionProposal(
 export const SCENARIO_TEMPLATES = [
     {
         id: "remove-labor-double-count",
-        label: "Remove a labour double-count",
+        label: "Remove a labor double-count",
         description:
-            "Model payroll as the total and job labour as a subset, so the duplicated labour deduction is removed.",
+            "Model payroll as the total and job labor as a subset, so the duplicated labor deduction is removed.",
         assumption:
-            "Job labour is already included in payroll. Removing the job-cost labour line leaves payroll as the single deduction.",
-        basis: "Management review of how job labour and payroll are recorded.",
+            "Job labor is already included in payroll. Removing the job-cost labor line leaves payroll as the single deduction.",
+        basis: "Management review of how job labor and payroll are recorded.",
     },
     {
         id: "illustrative-uplift",
@@ -219,7 +219,7 @@ export function buildScenario(
             name: name.trim(),
             description: template.description,
             assumptions: [assumption],
-            // Direct labour is removed from the bridge, not increased. The
+            // Direct labor is removed from the bridge, not increased. The
             // engine treats costs as positive magnitudes and adds deltas.
             deltas: { directLabor: -Math.abs(amount) },
             upliftPoints: 0,

@@ -63,7 +63,7 @@ export default function EbitdaBridgePanel({ ebitda }: { ebitda: EbitdaBridge }) 
         </div>
         <div className="rounded-xl border border-white/10 bg-surface-950/40 p-4">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-surface-500">
-            Annualised
+            Annualized
           </div>
           <div
             className={`mt-2 font-mono text-xl font-bold ${signedClass(
@@ -83,7 +83,7 @@ export default function EbitdaBridgePanel({ ebitda }: { ebitda: EbitdaBridge }) 
       </p>
 
       <p className="mt-3 text-xs text-surface-500">
-        Annualising assumes the next twelve months look like this window. Nothing
+        Annualizing assumes the next twelve months look like this window. Nothing
         on this page establishes that, which is why the annual figure is shown
         beside the window figure and never instead of it.
       </p>

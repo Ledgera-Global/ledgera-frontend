@@ -46,10 +46,10 @@ export const EXIT_READINESS_DEMO: ExitReadiness = {
       score: 75,
       weight: 3,
       observed:
-        "1 reconciliation problem would be raised in diligence: Job records carry a labour cost and payroll records also exist for this period. If they describe the same wages, labour is counted twice and earnings are understated.",
-      exitStandard: "Books that reconcile, with labour and payroll not double-counted.",
+        "1 reconciliation problem would be raised in diligence: Job records carry a labor cost and payroll records also exist for this period. If they describe the same wages, labor is counted twice and earnings are understated.",
+      exitStandard: "Books that reconcile, with labor and payroll not double-counted.",
       whyItMatters:
-        "An acquirer re-cuts earnings during quality of earnings. Anything that does not hold up is discounted, and double-counted labour is the most common way a small contractor's earnings shrinks in diligence.",
+        "An acquirer re-cuts earnings during quality of earnings. Anything that does not hold up is discounted, and double-counted labor is the most common way a small contractor's earnings shrinks in diligence.",
     },
     {
       key: "growth",
@@ -235,7 +235,7 @@ export const EXIT_READINESS_DEMO: ExitReadiness = {
   ],
 
   diligenceFindings: [
-    "Job records carry a labour cost and payroll records also exist for this period. If they describe the same wages, labour is counted twice and earnings are understated.",
+    "Job records carry a labor cost and payroll records also exist for this period. If they describe the same wages, labor is counted twice and earnings are understated.",
     "Invoiced work that was never collected totals $25,000. A buyer nets this straight off the purchase price and will ask how much of it is still collectible.",
   ],
 

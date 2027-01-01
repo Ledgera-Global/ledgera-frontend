@@ -1,7 +1,7 @@
 /**
  * Types for the Portfolio OS screens.
  *
- * These mirror what the backend actually serialises, field for field. They are
+ * These mirror what the backend actually serializes, field for field. They are
  * written out rather than inferred from the backend source because the frontend
  * is a separate deployment: the contract is the JSON, not the TypeScript, and a
  * type that silently tracked a backend refactor would hide a breaking change

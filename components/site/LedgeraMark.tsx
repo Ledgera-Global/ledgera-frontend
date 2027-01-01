@@ -6,7 +6,7 @@ import type { SVGProps } from "react";
  * An "L" built from two bars whose corner is mitred along a 45 degree diagonal,
  * leaving a deliberate channel between the upright and the foot. The mark is
  * drawn once as vector so it stays sharp at any size, and it inherits the ink
- * colour through `currentColor` rather than carrying a fill of its own.
+ * color through `currentColor` rather than carrying a fill of its own.
  *
  * The channel width is a fixed part of the design, not a hairline: at the
  * 22-28px the mark is actually rendered at, anything thinner than about four

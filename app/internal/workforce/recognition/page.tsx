@@ -25,7 +25,7 @@ import {
  *
  * A note must name a company value, and must go to someone else. Both rules
  * exist for the same reason: recognition with no stated reason is a popularity
- * contest, and being able to recognise yourself makes the whole thing unserious.
+ * contest, and being able to recognize yourself makes the whole thing unserious.
  * The backend enforces both, so a crafted request cannot bypass them.
  */
 
@@ -117,7 +117,7 @@ export default function RecognitionPage() {
                     ))}
                 </div>
 
-                <Card title="Recognise someone" subtitle="Pick the value they demonstrated.">
+                <Card title="Recognize someone" subtitle="Pick the value they demonstrated.">
                     <form onSubmit={submit} className="space-y-3">
                         <Field label="Who">
                             <Select
